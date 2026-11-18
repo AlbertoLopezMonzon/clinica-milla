@@ -1,0 +1,109 @@
+/* ==========================================================================
+   «La clínica»: acordeón de fotos.
+   - Escritorio: seis paneles en fila; el activo se abre a lo ancho y enseña
+     su título y su descripción. Se activa al pasar el ratón, con el teclado
+     (Tab) o al pulsar.
+   - Móvil: carrusel horizontal que se desliza con el dedo.
+   No fija ni secuestra el scroll: la sección ocupa su sitio y nada más.
+   Las transiciones de abrir y cerrar solo actúan con el ratón o el foco dentro
+   del acordeón; así, al cargar o al cambiar el tamaño de la ventana, los paneles
+   se colocan al momento y no se quedan a medias.
+   ========================================================================== */
+
+.galeria { padding: 6rem 0 7rem; }
+.galeria-head { display: grid; gap: 1rem; margin-bottom: 3rem; max-width: 760px; }
+.galeria-head h2 { margin: 0; font-size: clamp(2.3rem, 5.4vw, 4.2rem); }
+.galeria-head .muted { margin: 0; max-width: 52ch; }
+
+/* ---------- Base (móvil): carrusel con deslizamiento ---------- */
+.acordeon {
+  display: flex; gap: .9rem;
+  width: 100%; box-sizing: border-box; justify-self: stretch; align-self: stretch;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: .8rem;
+  scrollbar-width: none;
+}
+.acordeon::-webkit-scrollbar { display: none; }
+
+.panel {
+  position: relative; flex: 0 0 78%; aspect-ratio: 3 / 4;
+  scroll-snap-align: center;
+  border: 0; padding: 0; margin: 0; border-radius: 22px; overflow: hidden;
+  background: var(--deep); color: #fff; text-align: left; cursor: pointer;
+  font: inherit;
+}
+.panel img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06);
+}
+.panel::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(6, 24, 44, .88) 0%, rgba(6, 24, 44, .25) 45%, rgba(6, 24, 44, 0) 70%);
+}
+.panel:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.panel-num {
+  position: absolute; top: 1.1rem; left: 1.2rem; z-index: 2;
+  font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .14em; opacity: .85;
+}
+.panel-vert { display: none; }
+.panel-info {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: grid; gap: .35rem; padding: 1.3rem 1.3rem 1.4rem;
+}
+.panel-info strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.panel-info span { font-size: .92rem; line-height: 1.45; color: rgba(234, 242, 251, .85); }
+
+.acordeon-pista { margin: 1rem 0 0; font-size: .85rem; color: var(--muted); }
+
+/* ---------- Escritorio: acordeón ---------- */
+@media (min-width: 900px) {
+  .acordeon {
+    overflow: visible; scroll-snap-type: none;
+    padding: 0;
+    height: min(72svh, 640px); gap: .9rem;
+  }
+  .panel {
+    flex: 1 1 0%; width: 0; aspect-ratio: auto; min-width: 0; border-radius: 28px;
+  }
+  .panel.is-open { flex-grow: 5.2; }
+  .panel:not(.is-open) img { filter: saturate(.75) brightness(.8); }
+  .panel.is-open img { transform: scale(1); }
+
+  /* Cerrado: nombre en vertical; abierto: título y descripción abajo */
+  .panel-vert {
+    display: block; position: absolute; left: 50%; bottom: 1.6rem; z-index: 2;
+    transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .panel.is-open .panel-vert { opacity: 0; }
+  .panel-num { left: 50%; transform: translateX(-50%); }
+  .panel.is-open .panel-num { left: 1.6rem; transform: none; }
+
+  .panel-info {
+    padding: 2rem 2rem 2.1rem; max-width: 34rem;
+    opacity: 0; transform: translateY(18px); visibility: hidden;
+  }
+  .panel.is-open .panel-info { opacity: 1; transform: none; visibility: visible; }
+  .panel-info strong { font-size: 2rem; }
+  .panel-info span { font-size: 1rem; }
+
+  /* Transiciones solo con interacción (ratón o teclado dentro del acordeón) */
+  .acordeon:is(:hover, :focus-within) .panel { transition: flex-grow .8s var(--ease); }
+  .acordeon:is(:hover, :focus-within) .panel img { transition: transform 1.1s var(--ease), filter .6s var(--ease); }
+  .acordeon:is(:hover, :focus-within) .panel-vert { transition: opacity .3s var(--ease); }
+  .acordeon:is(:hover, :focus-within) .panel-num { transition: left .5s var(--ease), transform .5s var(--ease); }
+  .acordeon:is(:hover, :focus-within) .panel-info { transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s linear .3s; }
+  .acordeon:is(:hover, :focus-within) .panel.is-open .panel-info { transition: opacity .4s var(--ease) .35s, transform .5s var(--ease) .35s, visibility 0s linear .35s; }
+
+  .acordeon-pista { display: none; }
+}
+
+/* Estado inicial solo si GSAP va a hacer la entrada */
+.acordeon.g-anim .panel { clip-path: inset(100% 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .acordeon .panel, .acordeon .panel img, .acordeon .panel-info, .acordeon .panel-num, .acordeon .panel-vert { transition: none !important; }
+  .acordeon.g-anim .panel { clip-path: none; }
+}
