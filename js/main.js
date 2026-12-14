@@ -65,7 +65,7 @@
   }
   function load3D() {
     var saver = navigator.connection && navigator.connection.saveData;
-    if (saver) return;
+    if (saver || !$('#logo3d')) return;
     loadScripts([
       'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js',
       'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/SVGLoader.js',
@@ -125,19 +125,23 @@
         .add(heroIn, '-=.4')
         .set('#loader', { display: 'none' });
 
-      /* ---------- marquesina reactiva al scroll (se pausa fuera de pantalla) ---------- */
-      var mt = gsap.to('.m-track', { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
-      window.ScrollTrigger.create({
-        trigger: '.marquee', start: 'top bottom', end: 'bottom top',
-        onToggle: function (self) { if (self.isActive) mt.resume(); else mt.pause(); }
-      });
-      window.ScrollTrigger.create({
-        onUpdate: function (self) {
-          var k = 1 + Math.min(5, Math.abs(self.getVelocity()) / 250);
-          mt.timeScale(k * self.direction);
-          gsap.to(mt, { timeScale: self.direction, duration: .7, overwrite: true });
-        }
-      });
+      /* ---------- firma: el nombre se rellena al bajar mientras una huella lo recorre ---------- */
+      var firma = $('#firma');
+      if (firma && !reduceMotion) {
+        var huella = $('#firmaHuella');
+        /* el color de la huella sigue al degradado de las letras en el punto donde está */
+        var ini = [140, 196, 255], fin = [27, 116, 228];
+        var mezcla = function (p) {
+          return 'rgb(' + ini.map(function (a, i) { return Math.round(a + (fin[i] - a) * p); }).join(',') + ')';
+        };
+        var tl = gsap.timeline({
+          scrollTrigger: { trigger: firma, start: 'top 85%', end: 'bottom 35%', scrub: .6 },
+          onUpdate: function () { huella.style.fill = mezcla(tl.progress()); }
+        });
+        tl.fromTo('#firmaRelleno', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none' }, 0)
+          .fromTo('#firmaHuella', { left: '0%' }, { left: '100%', ease: 'none' }, 0);
+        huella.style.fill = mezcla(0);
+      }
 
       /* ---------- manifiesto: palabras que se iluminan ---------- */
       gsap.fromTo('.statement .word', { opacity: .14 }, {
