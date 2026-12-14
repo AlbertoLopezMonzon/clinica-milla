@@ -96,12 +96,12 @@
   }
 
   /* ---------- Abierto ahora ---------- */
-  var TRAMOS = [[9 * 60 + 30, 13 * 60 + 30], [16 * 60 + 30, 20 * 60]];
+  var TRAMOS = [[9 * 60, 14 * 60], [16 * 60, 20 * 60]];
   function hora(min) { return Math.floor(min / 60) + ':' + ('0' + (min % 60)).slice(-2); }
   function estado() {
     var d = new Date(), dia = d.getDay(), min = d.getHours() * 60 + d.getMinutes();
     if (dia === 0) return { abierto: false, texto: 'Cerrado hoy · abre el lunes a las ' + hora(TRAMOS[0][0]) };
-    if (dia === 6) return { abierto: false, texto: 'Hoy solo con cita previa' };
+    if (dia === 6) return { abierto: false, texto: 'Consulta el horario de hoy por teléfono' };
     for (var i = 0; i < TRAMOS.length; i++) {
       if (min >= TRAMOS[i][0] && min < TRAMOS[i][1]) return { abierto: true, texto: 'Abierto ahora · cierra a las ' + hora(TRAMOS[i][1]) };
       if (min < TRAMOS[i][0]) return { abierto: false, texto: 'Cerrado ahora · abre a las ' + hora(TRAMOS[i][0]) };
