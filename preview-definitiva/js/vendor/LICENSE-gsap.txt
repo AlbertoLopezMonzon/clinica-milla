@@ -1,1 +1,1 @@
-Couldn't find the requested file /LICENSE.md in gsap.
+﻿GSAP 3.12.5 (GreenSock). Uso gratuito, también comercial, bajo la licencia estándar «no charge» de GSAP: https://gsap.com/standard-license
