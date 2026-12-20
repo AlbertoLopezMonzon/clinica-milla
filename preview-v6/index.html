@@ -213,16 +213,18 @@
   <script src="js/site.js" defer></script>
   <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
   <script type="module">
-    // Plantilla 3D: se carga cuando el navegador está libre y solo si hay WebGL.
+    // Pie 3D (el de la v2, pulido): se carga cuando el navegador está libre y solo si hay WebGL.
     // Si algo falla, se queda la huella del logo como respaldo.
     const host = document.querySelector("[data-model]");
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const hasWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+    const fail = (err) => { host.classList.add("no-3d"); if (err) console.warn("Pie 3D no disponible; se muestra la huella:", err); };
+    if (host && !hasWebGL) fail();
     if (host && hasWebGL) {
-      const go = () => import("./js/insole3d.js")
-        .then((m) => m.mountInsole(host, { reduceMotion }))
-        .catch((err) => console.warn("Plantilla 3D no disponible; se muestra la huella:", err));
-      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 300);
+      const go = () => import("./js/foot3d.js")
+        .then((m) => { if (!m.mountFoot(host, { reduceMotion })) fail(); })
+        .catch(fail);
+      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 600 }) : setTimeout(go, 200);
     }
   </script>
 </body>
