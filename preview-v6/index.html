@@ -17,7 +17,6 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='96 126 164 312'%3E%3Cg fill='%233f5878'%3E%3Cpath d='M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z'/%3E%3Ccircle cx='226' cy='158' r='28'/%3E%3Ccircle cx='178' cy='152' r='18'/%3E%3Ccircle cx='146' cy='170' r='15'/%3E%3Ccircle cx='122' cy='198' r='13'/%3E%3Ccircle cx='108' cy='232' r='11'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="img/gabinete-quiropodia.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">
@@ -69,12 +68,9 @@
     <!-- 1 · Hero claro: mapa plantar y la lupa que deja ver la sala real -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <svg class="topo topo-hero" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#topo"/></svg>
-      <div class="lens-wrap" data-lens-wrap>
-        <div class="lens" data-lens>
-          <img src="img/gabinete-quiropodia.webp" width="960" height="1280" fetchpriority="high" decoding="async"
-               alt="Gabinete de quiropodia de la clínica: sillón podológico azul, lámpara de exploración y pared azul pizarra">
-        </div>
-        <span class="lens-ring" aria-hidden="true"></span>
+      <div class="model" data-model aria-hidden="true">
+        <svg class="model-fallback" viewBox="96 126 164 312"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg>
+        <canvas></canvas>
       </div>
       <h1 class="hero-title" id="hero-title"><span class="line">PISA <span class="serif">fuerte.</span></span><span class="line"><span class="serif">Cuida</span> TUS PIES.</span></h1>
       <a class="card" href="tel:+34659193301">
@@ -215,5 +211,19 @@
 
   <a class="thumb" href="tel:+34659193301" data-thumb><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>LLAMAR · 659 19 33 01</a>
   <script src="js/site.js" defer></script>
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+  <script type="module">
+    // Plantilla 3D: se carga cuando el navegador está libre y solo si hay WebGL.
+    // Si algo falla, se queda la huella del logo como respaldo.
+    const host = document.querySelector("[data-model]");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const hasWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+    if (host && hasWebGL) {
+      const go = () => import("./js/insole3d.js")
+        .then((m) => m.mountInsole(host, { reduceMotion }))
+        .catch((err) => console.warn("Plantilla 3D no disponible; se muestra la huella:", err));
+      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 300);
+    }
+  </script>
 </body>
 </html>

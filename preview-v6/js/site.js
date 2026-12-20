@@ -102,37 +102,6 @@
     window.addEventListener("resize", () => { fitPhone(); onScroll(); }, { passive: true });
   }
 
-  /* ---------- La lupa: sigue al cursor con inercia; en táctil se fija tocando ---------- */
-  function initLens() {
-    const hero = $(".hero");
-    const wrap = $("[data-lens-wrap]");
-    const lens = $("[data-lens]");
-    const hint = $("[data-lens-hint]");
-    if (!hero || !wrap || !lens) return;
-    const s = { x: 0, y: 0, tx: 0, ty: 0 };
-    let running = false;
-    const loop = () => {
-      s.x += (s.tx - s.x) * 0.1; // desde el valor actual: siempre interrumpible
-      s.y += (s.ty - s.y) * 0.1;
-      wrap.style.setProperty("--lx", `${s.x.toFixed(1)}px`);
-      wrap.style.setProperty("--ly", `${s.y.toFixed(1)}px`);
-      lens.style.setProperty("--ix", `${(-s.x * 0.35).toFixed(1)}px`); // la sala se desplaza al revés: profundidad
-      lens.style.setProperty("--iy", `${(-s.y * 0.35).toFixed(1)}px`);
-      if (Math.abs(s.tx - s.x) > 0.3 || Math.abs(s.ty - s.y) > 0.3) requestAnimationFrame(loop); else running = false;
-    };
-    const aim = (cx, cy, strength) => {
-      if (reduce.matches) return;
-      const r = hero.getBoundingClientRect();
-      s.tx = (cx - r.left - r.width / 2) * strength;
-      s.ty = (cy - r.top - r.height * 0.47) * strength;
-      if (!running) { running = true; requestAnimationFrame(loop); }
-    };
-    hero.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") aim(e.clientX, e.clientY, 0.16); });
-    hero.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") aim(hero.getBoundingClientRect().left + hero.clientWidth / 2, hero.getBoundingClientRect().top + hero.clientHeight * 0.47, 0); });
-    hero.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && !e.target.closest("a, button")) aim(e.clientX, e.clientY, 0.22); });
-    if (hint && fine.matches) hero.addEventListener("pointermove", () => hint.style.opacity = "0", { once: true });
-  }
-
   /* ---------- Menú: nace del botón cuadrado ---------- */
   function initMenu() {
     const btn = $("[data-menu-btn]");
@@ -235,7 +204,6 @@
   fitPhone();
   document.fonts?.ready.then(fitPhone);
   initScroll();
-  initLens();
   initMenu();
   initFaq();
   initCopy();

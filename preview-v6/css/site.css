@@ -84,10 +84,12 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 
 /* ---------- 1 · Hero claro con la lupa ---------- */
 .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; background: var(--paper); }
-.lens-wrap { position: absolute; z-index: 1; left: 50%; top: 40%; width: min(56svh, 70vw); aspect-ratio: 1; transform: translate(-50%, -50%) translate3d(var(--lx, 0px), var(--ly, 0px), 0); }
-.lens { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--paper-2); box-shadow: 0 40px 80px -20px rgba(20, 26, 33, .38), 0 12px 24px -8px rgba(20, 26, 33, .2); }
-.lens img { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; object-fit: cover; object-position: 38% 58%; transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(1.04); }
-.lens-ring { position: absolute; inset: -14px; border-radius: 50%; border: 1.5px solid rgba(20, 26, 33, .25); pointer-events: none; }
+/* Plantilla 3D (procedural, Three.js). La huella del logo es el respaldo sin WebGL. */
+.model { position: absolute; z-index: 1; left: 50%; top: 41%; width: min(78svh, 92vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.model canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 700ms var(--ease-out); }
+.model.is-3d canvas { opacity: 1; }
+.model-fallback { position: absolute; left: 50%; top: 50%; width: 26%; height: auto; aspect-ratio: 164 / 312; transform: translate(-50%, -50%) rotate(-20deg); fill: var(--slate); transition: opacity 500ms var(--ease-out); }
+.model.is-3d .model-fallback { opacity: 0; }
 .hero-title { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(5.5rem, 13svh, 8rem); display: grid; justify-items: center; text-align: center; color: var(--ink);
   font-size: clamp(3.2rem, 1rem + 8.2vw, 10rem); line-height: .84; }
 .hero-title .line { display: block; }
@@ -99,14 +101,10 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .card-v { font: 800 1.05rem/1 var(--display); font-stretch: 75%; padding-block: .45rem; border-block: 1px solid var(--ink); text-align: center; }
 .hero-note { position: absolute; z-index: 3; right: var(--edge); bottom: var(--edge); text-align: right; font-size: .82rem; color: var(--ink-soft); }
 .flag { display: inline-block; margin-top: .45rem; padding: .12rem .55rem; border-radius: 999px; background: var(--gap-bg); color: var(--gap-ink); font-size: .72rem; }
-.lens-hint { position: absolute; z-index: 3; left: 50%; top: calc(47% + min(32svh, 39vw) + 1.4rem); transform: translateX(-50%); font: 700 .7rem/1 var(--display); font-stretch: 85%; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: none; }
-@media (hover: hover) and (pointer: fine) { .lens-hint { display: block; } }
 @media (prefers-reduced-motion: no-preference) {
-  .js .lens { animation: lens-in 1100ms var(--ease-out) 80ms both; }
-  @keyframes lens-in { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(50% at 50% 50%); } }
 }
 @media (max-width: 760px) {
-  .lens-wrap { top: 38%; width: min(84vw, 46svh); }
+  .model { top: 38%; width: min(104vw, 56svh); }
   .hero-title { bottom: calc(var(--edge) + 5rem); font-size: clamp(3rem, 15vw, 5rem); }
   .card { left: var(--edge); right: var(--edge); width: auto; grid-auto-flow: column; justify-content: space-between; align-items: center; padding: .85rem 1rem; border-radius: var(--r); background: var(--ink); color: var(--lit); border-color: var(--ink); }
   .card-mark, .card-k + .card-mark + .card-v + .card-k { display: none; }
@@ -276,8 +274,6 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   .manifest .topo { position: absolute; height: 100%; }
   .manifest-stage { position: relative; margin-top: 0; height: auto; min-height: 80svh; }
   .js .manifest-text .w { --o: 1; }
-  .lens-wrap { transform: translate(-50%, -50%) !important; }
-  .lens img { transform: scale(1.04) !important; }
   .mq-row { transform: none !important; }
   .piece figure { transform: none !important; }
   .piece img { filter: none; }
