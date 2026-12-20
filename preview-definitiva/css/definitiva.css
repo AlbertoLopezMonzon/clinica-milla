@@ -1,0 +1,74 @@
+/* Clínica Milla · versión definitiva. Se carga después de los estilos de la v2:
+   conserva su aire (Bricolage + Inter, azul, fondos claros, bloque oscuro de servicios)
+   y corrige lo que fallaba en móvil. Criterios: Impeccable, Anti UI Slop, Web Design
+   Guidelines, Emil Kowalski y las críticas de ChatGPT y Gemini. */
+
+:root {
+  --accent: #1667d0;          /* el azul de la v2, un punto más profundo: 5,5:1 sobre blanco (AA) */
+  --tap: 48px;
+  --dock-h: 4.75rem;
+}
+@media (prefers-color-scheme: dark) { :root { --accent: #6aa8f7; } }
+
+/* ---------- Base móvil: texto 17 px, objetivos táctiles 44-48 px ---------- */
+body { font-size: 1.0625rem; line-height: 1.6; }
+.lead { font-size: 1.125rem; }
+.btn { min-height: var(--tap); }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.menu-btn { min-height: 44px; min-width: 44px; }
+.faq-list summary { min-height: 56px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Fuera adornos (Anti UI Slop) ---------- */
+.eyebrow, .num, .panel-num, .h-sub, .loader, .cursor, .fab { display: none !important; }
+.hero h1 em { background: none; -webkit-text-fill-color: currentColor; color: var(--accent); }
+.h-card::before { display: none; }                 /* brillo que seguía al ratón */
+.statement .word { opacity: 1 !important; }        /* sin texto que se ilumina con el scroll */
+
+/* ---------- Hero funcional en móvil: qué es, dónde y cómo pedir cita, en la primera pantalla ---------- */
+@media (max-width: 899px) {
+  .hero { min-height: auto; padding: 6.25rem 0 2.5rem; align-items: flex-start; }
+  .hero h1 { font-size: clamp(2.6rem, 11.5vw, 3.4rem); }
+  .hero-grid { gap: 1.5rem; }
+  .hero-art { width: min(64vw, 260px); max-height: 34svh; }
+  .chip { transform: scale(.86); }
+  .chip-1 { left: -14%; } .chip-2 { right: -16%; }
+  .hero .btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- Servicios: rejilla quieta (sin anclar el scroll ni desplazamiento lateral) ---------- */
+.h-track { display: grid !important; gap: 1rem; transform: none !important; width: auto !important; }
+.h-card { width: auto !important; height: auto !important; min-height: 0 !important; }
+@media (min-width: 700px) { .h-track { grid-template-columns: repeat(2, 1fr); } .h-head, .h-end { grid-column: 1 / -1; } }
+@media (min-width: 1100px) { .h-track { grid-template-columns: repeat(3, 1fr); padding: 7rem max(5vw, 2rem); } }
+.h-section .pin-spacer { padding: 0 !important; height: auto !important; }
+
+/* ---------- Huecos de datos pendientes ---------- */
+.gap { display: inline-block; padding: .15rem .6rem; border-radius: 6px; border: 1.5px dashed #8a6436; background: #f6ecdc; color: #5e4329; font: 500 .95rem/1.4 var(--font-body, "Inter", sans-serif); }
+
+/* ---------- Barra inferior en móvil: pedir cita + llamar, sin tapar contenido ---------- */
+.dock { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: .5rem;
+  padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .94); border-top: 1px solid rgba(6, 24, 44, .1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.dock a { display: flex; align-items: center; justify-content: center; min-height: var(--tap); border-radius: 999px; font-weight: 700; text-decoration: none;
+  transition: transform 120ms ease-out, background-color 150ms ease-out; }
+.dock a:active { transform: scale(.97); }
+.dock-cita { border: 1.5px solid var(--accent); color: var(--accent); }
+.dock-tel { background: var(--accent); color: #fff; }
+@media (max-width: 899px) { body { padding-bottom: var(--dock-h); } .footer { padding-bottom: 2rem; } }
+@media (min-width: 900px) { .dock { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .dock { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ---------- Microinteracciones: 120-200 ms, solo con ratón para el hover ---------- */
+.btn, .nav a, .faq-list summary::after { transition-duration: 160ms !important; }
+@media (hover: hover) and (pointer: fine) { .h-card { transition: transform 180ms ease-out; } .h-card:hover { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Primera visita: los cuatro pasos siempre legibles (antes se encendían con el scroll) ---------- */
+.step { opacity: 1 !important; }
+.step .step-n { background: var(--accent); border-color: var(--accent); color: #fff; }
+.steps-line i { transform: none !important; }
+
+/* ---------- Objetivos táctiles mínimos de 44 px ---------- */
+.hot { width: 44px !important; height: 44px !important; }
+.footer a, .contact a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
