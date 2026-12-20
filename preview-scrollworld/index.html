@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Podólogo en Massanassa · Clínica Podológica Juan Vicente Milla</title>
+  <meta name="description" content="Clínica Podológica Juan Vicente Milla, podología en Massanassa (Valencia). Cita previa: 659 19 33 01.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <style>
+    :root { --ink: #0b1a2b; --paper: #f2efe8; --accent: #1667d0; --lit: #f6f3ee; --tap: 48px;
+      --sw-bg: #0b1a2b; --sw-ink: #f6f3ee; --sw-accent: #8fb1e6; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--ink); color: var(--lit); font: 400 1.0625rem/1.55 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .skip { position: fixed; left: 1rem; top: -4rem; z-index: 99; background: #fff; color: var(--ink); padding: .7rem 1rem; border-radius: 8px; }
+    .skip:focus { top: 1rem; }
+    :focus-visible { outline: 3px solid #8fb1e6; outline-offset: 3px; border-radius: 6px; }
+    /* Escena del motor scroll-world: fotos reales gradadas que se funden con el scroll. */
+    #world { position: relative; }
+    #world::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background: linear-gradient(180deg, rgba(11,26,43,.55) 0%, rgba(11,26,43,.15) 38%, rgba(11,26,43,.25) 60%, rgba(11,26,43,.88) 100%); }
+    /* Capa fija con la información: se entiende en 5 segundos. */
+    .hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; display: grid; grid-template-rows: auto 1fr auto; padding: max(1rem, env(safe-area-inset-top)) 1.1rem calc(1rem + env(safe-area-inset-bottom)); }
+    .hud a, .hud button { pointer-events: auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .55rem; color: var(--lit); text-decoration: none; font: 700 1rem/1.1 "Bricolage Grotesque", sans-serif; }
+    .brand svg { fill: #8fb1e6; flex: none; }
+    .where { font-size: .9rem; color: #dbe3ee; text-align: right; }
+    .stage { position: relative; display: grid; place-items: center; }
+    .foot3d { width: min(46vw, 34svh); aspect-ratio: 1; filter: drop-shadow(0 24px 40px rgba(0,0,0,.35)); }
+    .copy { display: grid; gap: .9rem; }
+    h1 { margin: 0; font: 800 clamp(2.7rem, 12.5vw, 6.6rem)/.92 "Bricolage Grotesque", sans-serif; letter-spacing: -.035em; text-wrap: balance; }
+    h1 em { font-style: normal; color: #8fb1e6; }
+    .lead { margin: 0; max-width: 34ch; color: #e3e9f1; }
+    .ctas { display: grid; grid-template-columns: 1fr 1.5fr; gap: .6rem; }
+    .btn { display: flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 1.1rem; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease-out; }
+    .btn:active { transform: scale(.97); }
+    .btn-ghost { border: 1.5px solid rgba(246,243,238,.7); color: var(--lit); }
+    .btn-solid { background: var(--lit); color: var(--ink); }
+    .hint { font-size: .8rem; color: #c6d0dc; }
+    @media (hover: hover) and (pointer: fine) { .btn-solid:hover { background: #fff; } .btn-ghost:hover { background: rgba(246,243,238,.1); } }
+    @media (min-width: 900px) {
+      .hud { padding: 2rem 2.5rem 2.5rem; }
+      .copy { grid-template-columns: 1.4fr 1fr; align-items: end; column-gap: 3rem; }
+      .ctas { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+      .foot3d { width: min(30vw, 46svh); }
+    }
+    /* Capa de información por encima del motor; se ocultan su contador, pista, ruta y barra (sin numeración decorativa). */
+    .hud { z-index: 100 !important; }
+    #world .sw-topbar, #world .sw-copylayer, #world .sw-route, #world .sw-hint, #world .sw-nav, #world .sw-particles, .sw-topbar, .sw-copylayer, .sw-route, .sw-hint, .sw-nav, .sw-particles { display: none !important; }
+    .sw-sky { background: var(--ink) !important; } .sw-sky__glow, .sw-sky__grad { display: none !important; }
+    .stage::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,26,43,.6) 0%, rgba(11,26,43,.1) 40%, rgba(11,26,43,.9) 100%); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#cta">Ir a pedir cita</a>
+  <div id="world" aria-hidden="true"></div>
+
+  <main class="hud">
+    <div class="top">
+      <a class="brand" href="./" aria-label="Clínica Podológica Juan Vicente Milla">
+        <svg width="14" height="27" viewBox="96 126 164 312" aria-hidden="true"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg>
+        <span>Clínica Podológica<br>Juan Vicente Milla</span>
+      </a>
+      <p class="where">Massanassa<br>Valencia</p>
+    </div>
+    <div class="stage"><div class="foot3d" id="logo3d" aria-hidden="true"></div></div>
+    <div class="copy">
+      <h1>Pisa fuerte. <em>Cuida tus pies.</em></h1>
+      <p class="lead">Podología en Massanassa. Avinguda de Blasco Ibáñez, 80.</p>
+      <div class="ctas" id="cta">
+        <a class="btn btn-ghost" href="../preview-definitiva/#contacto">Pedir cita</a>
+        <a class="btn btn-solid" href="tel:+34659193301">Llamar · 659 19 33 01</a>
+      </div>
+      <p class="hint" aria-hidden="true">Desliza para recorrer la clínica</p>
+    </div>
+  </main>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    // Motor scroll-world (oso95/scroll-world, MIT) con material propio: fotos reales gradadas,
+    // sin clips de vídeo (sin generación ni coste). Con movimiento reducido el motor no anima.
+    mountScrollWorld(document.getElementById('world'), {
+      crossfade: 0.18,
+      sections: [
+        { still: '../preview-v5/img/gabinete-quiropodia.webp', accent: '#8fb1e6', scroll: 1.1 },
+        { still: '../preview-v5/img/gabinete-podologia.webp', accent: '#8fb1e6', scroll: 1.1 },
+        { still: '../preview-v5/img/recepcion.webp', accent: '#8fb1e6', scroll: 1.1 }
+      ]
+    });
+  </script>
+  <!-- El pie azul 3D de la v2 (mismo código y librerías ya servidos por la versión definitiva). -->
+  <script src="../preview-definitiva/js/vendor/three.min.js" defer></script>
+  <script src="../preview-definitiva/js/vendor/SVGLoader.js" defer></script>
+  <script src="../preview-definitiva/js/logo3d.js" defer></script>
+  <script>
+    addEventListener('load', function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.initLogo3D) { var api = window.initLogo3D(document.getElementById('logo3d'), { reduce: reduce }); if (api && api.play) api.play(); }
+    });
+  </script>
+</body>
+</html>
