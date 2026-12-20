@@ -174,7 +174,7 @@ body.menu-open { overflow: hidden; }
 
 @media (min-width: 900px) {
   .hero-in {
-    min-height: max(560px, calc(100svh - 7.5rem));
+    min-height: max(560px, calc(100svh - 9rem));
     max-height: 980px;
     grid-template-columns: repeat(12, 1fr);
     grid-template-rows: auto 1fr auto auto;
