@@ -18,6 +18,7 @@
     }
     /* Web Design Guidelines: tema oscuro declarado, sin retraso de doble toque, hover con ratón. */
     html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+    body { overflow-x: clip; } /* nada de desplazamiento lateral aunque una capa decorativa sobresalga */
     a, button { touch-action: manipulation; }
     @media (hover: hover) and (pointer: fine) { .dock-tel:hover { background: #fff; } .dock-cita:hover { border-color: #fff; } }
     body { margin: 0; background: #0b1a2b; color: #f6f3ee; font: 400 1.0625rem/1.55 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -42,7 +43,7 @@
     /* Identidad: curvas del mapa de presión plantar (de la huella del rótulo), muy tenues. */
     .topo { position: absolute; z-index: 15; inset: 0; width: 100%; height: 100svh; color: rgba(143, 177, 230, .16); pointer-events: none; }
     @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .topo { position: fixed; animation: topo-push linear both; animation-timeline: scroll(root); animation-range: 0% 30%; } } }
-    @media (max-width: 899px) { .foot3d { width: min(104vw, 58svh) !important; top: 7svh !important; } }
+    @media (max-width: 899px) { .foot3d { width: min(100vw, 58svh) !important; top: 7svh !important; } }
     /* Variante B: la primera escena es el campo de color de la foto (limpio), sin oscurecer. */
     .sw-scene:first-child .sw-scene__still { filter: none; }
     /* R2-2: las fotos de las escenas 2 y 3, en duotono y fundidas por los bordes con el estudio. */

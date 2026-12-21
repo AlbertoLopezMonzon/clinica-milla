@@ -117,6 +117,15 @@
         if (opts.detail && THREE.BufferGeometryUtils) {
           /* superficie lisa: se fusionan los vértices de las costuras y se recalculan las normales */
           geo.deleteAttribute('uv');
+          /* R3: caras abombadas (canto rodado): la luz dibuja el volumen en la cara frontal */
+          geo.computeBoundingBox();
+          var bb = geo.boundingBox, cx = (bb.min.x + bb.max.x) / 2, cy = (bb.min.y + bb.max.y) / 2, cz = (bb.min.z + bb.max.z) / 2;
+          var rx = (bb.max.x - bb.min.x) / 2, ry = (bb.max.y - bb.min.y) / 2, alto = Math.min(rx, ry) * .55;
+          var pos = geo.attributes.position;
+          for (var vi = 0; vi < pos.count; vi++) {
+            var dx = (pos.getX(vi) - cx) / rx, dy = (pos.getY(vi) - cy) / ry, k = Math.max(0, 1 - (dx * dx + dy * dy));
+            pos.setZ(vi, pos.getZ(vi) + (pos.getZ(vi) >= cz ? 1 : -1) * alto * k * k);
+          }
           geo = THREE.BufferGeometryUtils.mergeVertices(geo, 1e-3);
           geo.computeVertexNormals();
         }
