@@ -8,7 +8,7 @@
       name="description"
       content="Clínica Podológica Juan Vicente Milla, en la Avinguda Blasco Ibáñez 80 de Massanassa. Pide cita por teléfono en el 659 193 301."
     />
-    <meta name="theme-color" content="#fafaf8" />
+    <meta name="theme-color" content="#f9f8f6" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:type" content="website" />
@@ -21,13 +21,8 @@
     />
     <!-- [COMPLETAR: og:url y og:image absolutos cuando exista el dominio definitivo] -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="fonts/bricolage-grotesque-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="fonts/manrope-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Datos confirmados (nombre, teléfono, dirección) tomados de la v2 publicada -->
     <script type="application/ld+json">
       {
@@ -46,7 +41,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-QbN5nT6M.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-xbYOhnoh.css">
   </head>
   <body>
     <a class="skip-link" href="#inicio">Saltar al contenido</a>
@@ -95,29 +90,41 @@
       <section class="hero" aria-labelledby="hero-titulo">
         <div class="contenedor hero__rejilla">
           <div class="hero__texto">
-            <h1 id="hero-titulo" class="hero__titulo">
-              <span class="hero__linea">Pisa fuerte.</span>
-              <span class="hero__linea">Cuida tus pies.</span>
-            </h1>
+            <p class="hero__etiqueta">Podología · Massanassa</p>
 
-            <p class="hero__frase">
-              Podología en Massanassa, con diagnóstico claro y trato cercano.
-            </p>
+            <h1 id="hero-titulo" class="hero__titulo">Podología en Massanassa</h1>
 
-            <div class="hero__acciones">
-              <a class="boton" href="tel:+34659193301">
-                <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-telefono" /></svg>
-                <span>Pedir cita en el <span class="numero">659 193 301</span></span>
-              </a>
-              <a
-                class="enlace"
-                href="https://www.google.com/maps/search/?api=1&amp;query=Avinguda+de+Blasco+Ib%C3%A1%C3%B1ez+80%2C+46470+Massanassa"
-                rel="noopener"
-              >
-                <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa" /></svg>
-                <span>Cómo llegar</span>
-              </a>
+            <div class="hero__recorrido">
+              <!-- Traza propia: el recorrido de la presión en una pisada, del lema a la llamada -->
+              <svg class="hero__traza" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path pathLength="1" vector-effect="non-scaling-stroke" d="M12 0C5 48 4 92 9 140S21 226 15 288S6 356 12 400" />
+              </svg>
+              <span class="hero__traza-punto hero__traza-punto--inicio" aria-hidden="true"></span>
+              <span class="hero__traza-punto hero__traza-punto--final" aria-hidden="true"></span>
+
+              <p class="hero__lema">Pisa fuerte. Cuida tus pies.</p>
+
+              <p class="hero__frase">
+                En la Clínica Podológica Juan Vicente Milla: diagnóstico claro, tratamiento adecuado a cada caso y trato cercano.
+              </p>
+
+              <div class="hero__acciones">
+                <a class="boton" href="tel:+34659193301">
+                  <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-telefono" /></svg>
+                  <span>Pedir cita en el <span class="numero">659 193 301</span></span>
+                </a>
+              </div>
             </div>
+
+            <a
+              class="enlace hero__direccion"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Avinguda+de+Blasco+Ib%C3%A1%C3%B1ez+80%2C+46470+Massanassa"
+              rel="noopener"
+              aria-label="Cómo llegar: Avinguda Blasco Ibáñez 80, Massanassa"
+            >
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa" /></svg>
+              <span>Avinguda Blasco Ibáñez 80, Massanassa</span>
+            </a>
           </div>
 
           <figure class="hero__foto">
@@ -125,7 +132,7 @@
               <source
                 type="image/webp"
                 srcset="img/recepcion-640.webp 640w, img/recepcion-960.webp 960w"
-                sizes="(min-width: 64rem) 47vw, (min-width: 48rem) 92vw, 90vw"
+                sizes="(min-width: 80rem) 34rem, (min-width: 64rem) 42vw, 92vw"
               />
               <img
                 src="img/recepcion.jpg"
@@ -136,7 +143,7 @@
                 decoding="async"
               />
             </picture>
-            <figcaption>Nuestra recepción, en la Avinguda Blasco Ibáñez 80, Massanassa.</figcaption>
+            <figcaption>Nuestra recepción</figcaption>
           </figure>
         </div>
       </section>
