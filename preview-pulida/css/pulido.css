@@ -207,3 +207,19 @@ a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
 .acordeon .panel img, .about-card img { filter: brightness(1.08) contrast(1.06) saturate(.86) hue-rotate(-4deg); }
 .panel::before { background: linear-gradient(to top, rgba(6, 24, 44, .92) 12%, rgba(6, 24, 44, .35) 52%, rgba(6, 24, 44, 0) 80%) !important; }
 /* Taste look.mjs pedía el titular en dos líneas; probado y descartado: a ese tamaño pierde la fuerza de la v2. */
+
+/* 12 · microinteractions (Saffer): el formulario era 7/8; faltaba el estado de cada campo.
+   Tras tocar un campo obligatorio y dejarlo mal, el borde y la etiqueta lo dicen (no antes, sin regañar al llegar). */
+.field input:user-invalid { border-bottom-color: #ffb4a8; }
+.field input:user-invalid + span { color: #ffb4a8; }
+.field input:user-valid { border-bottom-color: rgba(140, 192, 255, .8); }
+.consent input:user-invalid { outline: 2px solid #ffb4a8; outline-offset: 2px; }
+
+/* 13 · impeccable bolder (un solo objetivo): «¿Dónde te molesta?» pasa a ser el pico de la página.
+   Mismo tipo de display que el hero, a plena escala; más aire antes y después. El resto no cambia. */
+.dolor h2 { font-size: clamp(3.4rem, 11vw, 9rem); line-height: .92; letter-spacing: -.05em; }
+@media (min-width: 900px) {
+  .dolor { padding-top: clamp(7rem, 12vh, 10rem); padding-bottom: clamp(7rem, 12vh, 10rem); }
+  .dolor-intro { font-size: 1.15rem; max-width: 46ch; }
+}
+.h-ctrl button:disabled { border-style: dashed; color: rgba(234, 242, 251, .55); background: transparent; cursor: not-allowed; } /* Hallmark 39a: deshabilitado por tres canales, no solo opacidad */
