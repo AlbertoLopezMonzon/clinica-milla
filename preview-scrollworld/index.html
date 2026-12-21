@@ -6,99 +6,129 @@
   <title>Podólogo en Massanassa · Clínica Podológica Juan Vicente Milla</title>
   <meta name="description" content="Clínica Podológica Juan Vicente Milla, podología en Massanassa (Valencia). Cita previa: 659 19 33 01.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1d2c42">
+  <link rel="preload" href="../assets/fonts/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/fonts.css">
   <style>
-    :root { --ink: #0b1a2b; --paper: #f2efe8; --accent: #1667d0; --lit: #f6f3ee; --tap: 48px;
-      --sw-bg: #0b1a2b; --sw-ink: #f6f3ee; --sw-accent: #8fb1e6; }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--ink); color: var(--lit); font: 400 1.0625rem/1.55 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    .skip { position: fixed; left: 1rem; top: -4rem; z-index: 99; background: #fff; color: var(--ink); padding: .7rem 1rem; border-radius: 8px; }
+    /* Tema del motor scroll-world (sus variables, en vez de tapar su interfaz). */
+    :root, .sw-root {
+      --sw-bg: #1d2c42;  /* Impeccable/notas: color de la pared azul de la foto, no negro genérico */ --sw-ink: #f6f3ee; --sw-ink-soft: #d7dfe9; --sw-accent: #8fb1e6;
+      --sw-font-display: "Bricolage Grotesque", system-ui, sans-serif; --sw-font-body: "Inter", system-ui, sans-serif;
+    }
+    /* Web Design Guidelines: tema oscuro declarado, sin retraso de doble toque, hover con ratón. */
+    html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+    a, button { touch-action: manipulation; }
+    @media (hover: hover) and (pointer: fine) { .dock-tel:hover { background: #fff; } .dock-cita:hover { border-color: #fff; } }
+    body { margin: 0; background: #0b1a2b; color: #f6f3ee; font: 400 1.0625rem/1.55 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .skip { position: fixed; left: 1rem; top: -4rem; z-index: 999; background: #fff; color: #0b1a2b; padding: .7rem 1rem; border-radius: 8px; }
     .skip:focus { top: 1rem; }
     :focus-visible { outline: 3px solid #8fb1e6; outline-offset: 3px; border-radius: 6px; }
-    /* Escena del motor scroll-world: fotos reales gradadas que se funden con el scroll. */
-    #world { position: relative; }
-    #world::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
-      background: linear-gradient(180deg, rgba(11,26,43,.55) 0%, rgba(11,26,43,.15) 38%, rgba(11,26,43,.25) 60%, rgba(11,26,43,.88) 100%); }
-    /* Capa fija con la información: se entiende en 5 segundos. */
-    .hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; display: grid; grid-template-rows: auto 1fr auto; padding: max(1rem, env(safe-area-inset-top)) 1.1rem calc(1rem + env(safe-area-inset-bottom)); }
-    .hud a, .hud button { pointer-events: auto; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .brand { display: flex; align-items: center; gap: .55rem; color: var(--lit); text-decoration: none; font: 700 1rem/1.1 "Bricolage Grotesque", sans-serif; }
-    .brand svg { fill: #8fb1e6; flex: none; }
-    .where { font-size: .9rem; color: #dbe3ee; text-align: right; }
-    .stage { position: relative; display: grid; place-items: center; }
-    .foot3d { width: min(46vw, 34svh); aspect-ratio: 1; filter: drop-shadow(0 24px 40px rgba(0,0,0,.35)); }
-    .copy { display: grid; gap: .9rem; }
-    h1 { margin: 0; font: 800 clamp(2.7rem, 12.5vw, 6.6rem)/.92 "Bricolage Grotesque", sans-serif; letter-spacing: -.035em; text-wrap: balance; }
-    h1 em { font-style: normal; color: #8fb1e6; }
-    .lead { margin: 0; max-width: 34ch; color: #e3e9f1; }
-    .ctas { display: grid; grid-template-columns: 1fr 1.5fr; gap: .6rem; }
-    .btn { display: flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 1.1rem; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform 120ms ease-out, background-color 160ms ease-out; }
-    .btn:active { transform: scale(.97); }
-    .btn-ghost { border: 1.5px solid rgba(246,243,238,.7); color: var(--lit); }
-    .btn-solid { background: var(--lit); color: var(--ink); }
-    .hint { font-size: .8rem; color: #c6d0dc; }
-    @media (hover: hover) and (pointer: fine) { .btn-solid:hover { background: #fff; } .btn-ghost:hover { background: rgba(246,243,238,.1); } }
-    @media (min-width: 900px) {
-      .hud { padding: 2rem 2.5rem 2.5rem; }
-      .copy { grid-template-columns: 1.4fr 1fr; align-items: end; column-gap: 3rem; }
-      .ctas { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
-      .foot3d { width: min(30vw, 46svh); }
+
+    /* Taste: una idea tipográfica domina; fuera 01/02, cejas y etiquetas en mayúsculas. */
+    .sw-copy__title { font-size: clamp(3rem, 12.5vw, 7.5rem) !important; line-height: .9 !important; letter-spacing: -.04em !important; max-width: 8.6em; text-wrap: balance; }
+    .sw-copy__num, .sw-copy__eyebrow, .sw-hint { display: none !important; }
+    /* Una sola idea domina: en escritorio manda MILLA; el lema pasa a segundo nivel. */
+    @media (min-width: 900px) { .sw-copy__title { font-size: clamp(2.6rem, 4.6vw, 4.4rem) !important; } }
+    .sw-copy { width: min(92vw, 64rem) !important; max-width: none !important; top: auto !important; bottom: clamp(6.5rem, 16vh, 9rem) !important; transform: none !important; }
+
+    /* El pie azul 3D de la v2, en la primera pantalla (se va con el scroll). */
+    /* Impeccable «bolder»: protagonista delante del nombre enorme (capas: foto → nombre → pie). */
+    .name { position: absolute; z-index: 21; left: 0; right: 0; top: 15svh; margin: 0; text-align: center; pointer-events: none;
+      font: 800 clamp(5rem, 36vw, 24rem)/.8 "Bricolage Grotesque", sans-serif; letter-spacing: -.05em; color: #f6f3ee; opacity: 1; }
+    .foot3d { position: absolute; z-index: 22; left: 50%; top: 6svh; width: min(92vw, 52svh); aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; }
+    @media (min-width: 900px) { .name { top: 8svh; } .foot3d { top: 1svh; width: min(40vw, 56svh); } }
+    /* La foto como textura en el tono de la pared: el nombre y el pie se leen encima. */
+    .sw-scene__still { filter: brightness(.58) saturate(.8) contrast(1.06); }
+    /* Identidad: curvas del mapa de presión plantar (de la huella del rótulo), muy tenues. */
+    .topo { position: absolute; z-index: 15; inset: 0; width: 100%; height: 100svh; color: rgba(143, 177, 230, .16); pointer-events: none; }
+    @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .topo { position: fixed; animation: name-out linear both; animation-timeline: scroll(root); animation-range: 0% 24%; } } }
+    @media (max-width: 899px) { .foot3d { width: min(104vw, 58svh) !important; top: 7svh !important; } }
+    /* Variante B: la primera escena es el campo de color de la foto (limpio), sin oscurecer. */
+    .sw-scene:first-child .sw-scene__still { filter: none; }
+
+    /* Emil (animate): el protagonista acompaña el scroll en vez de desaparecer.
+       Propósito: continuidad espacial + explicación (la estela de pasos). Solo transform/opacity,
+       ligado al scroll (lineal, reversible). Con movimiento reducido no se aplica. */
+    .trail { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+    .trail svg { position: absolute; width: clamp(14px, 3.4vw, 26px); height: auto; aspect-ratio: 164 / 312; fill: #8fb1e6; opacity: 0; }
+    .trail svg:nth-child(even) { transform: scaleX(-1) rotate(14deg); }
+    .trail svg:nth-child(odd) { transform: rotate(-10deg); }
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .name, .foot3d { position: fixed; }
+        .name { animation: name-out linear both; animation-timeline: scroll(root); animation-range: 0% 20%; }
+        .foot3d { --fx: 30vw; --fy: 6svh; --fs: .36; animation: foot-walk linear both; animation-timeline: scroll(root); animation-range: 0% 32%; }
+        .trail svg { animation: step linear both; animation-timeline: scroll(root); }
+        .trail svg:nth-child(1) { animation-range: 4% 40%; } .trail svg:nth-child(2) { animation-range: 9% 45%; }
+        .trail svg:nth-child(3) { animation-range: 14% 50%; } .trail svg:nth-child(4) { animation-range: 19% 55%; }
+        .trail svg:nth-child(5) { animation-range: 24% 60%; } .trail svg:nth-child(6) { animation-range: 29% 65%; }
+      }
     }
-    /* Capa de información por encima del motor; se ocultan su contador, pista, ruta y barra (sin numeración decorativa). */
-    .hud { z-index: 100 !important; }
-    #world .sw-topbar, #world .sw-copylayer, #world .sw-route, #world .sw-hint, #world .sw-nav, #world .sw-particles, .sw-topbar, .sw-copylayer, .sw-route, .sw-hint, .sw-nav, .sw-particles { display: none !important; }
-    .sw-sky { background: var(--ink) !important; } .sw-sky__glow, .sw-sky__grad { display: none !important; }
-    .stage::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,26,43,.6) 0%, rgba(11,26,43,.1) 40%, rgba(11,26,43,.9) 100%); }
+    @media (min-width: 900px) { .foot3d { --fx: 31vw; --fy: 34svh; --fs: .5; } }
+    /* Móvil: el pie acaba arriba a la derecha, por encima del texto de la escena 2; estela a su altura. */
+    @media (max-width: 899px) {
+      .trail svg:nth-child(1) { left: 54% !important; top: 30% !important; } .trail svg:nth-child(2) { left: 60% !important; top: 33% !important; }
+      .trail svg:nth-child(3) { left: 64% !important; top: 29% !important; } .trail svg:nth-child(4) { left: 70% !important; top: 32% !important; }
+      .trail svg:nth-child(5) { left: 74% !important; top: 28% !important; } .trail svg:nth-child(6) { left: 80% !important; top: 31% !important; }
+    }
+    @keyframes name-out { to { transform: translateY(-12vh) scale(.94); opacity: 0; } }
+    @keyframes foot-walk { from { transform: translateX(-50%); } to { transform: translate(calc(-50% + var(--fx)), var(--fy)) scale(var(--fs)) rotate(-12deg); } }
+    @keyframes step { 0% { opacity: 0; } 25% { opacity: .6; } 100% { opacity: .14; } }
+    /* Anti UI Slop: una sola navegación (la barra de llamada), marca real en vez de un cuadrado inventado. */
+    .sw-nav, .sw-route { display: none !important; }
+    .sw-brand__mark { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='96 126 164 312'%3E%3Cg fill='%238fb1e6'%3E%3Cpath d='M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z'/%3E%3Ccircle cx='226' cy='158' r='28'/%3E%3Ccircle cx='178' cy='152' r='18'/%3E%3Ccircle cx='146' cy='170' r='15'/%3E%3Ccircle cx='122' cy='198' r='13'/%3E%3Ccircle cx='108' cy='232' r='11'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat !important; width: 14px !important; border-radius: 0 !important; box-shadow: none !important; }
+    /* Llamar siempre a mano en móvil (zona del pulgar). */
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .dock { position: fixed; z-index: 70; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1.5fr; gap: .5rem; }
+    .dock a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; font-weight: 700; white-space: nowrap; text-decoration: none; transition: transform 120ms ease-out; }
+    .dock a:active { transform: scale(.97); }
+    .dock-cita { background: #1d2c42; border: 1.5px solid rgba(246, 243, 238, .7); color: #f6f3ee; }
+    .dock-tel { background: #f6f3ee; color: #0b1a2b; }
+    @media (min-width: 900px) { .dock { left: auto; right: 2rem; bottom: 2rem; width: 26rem; } }
   </style>
 </head>
 <body>
-  <a class="skip" href="#cta">Ir a pedir cita</a>
-  <div id="world" aria-hidden="true"></div>
-
-  <main class="hud">
-    <div class="top">
-      <a class="brand" href="./" aria-label="Clínica Podológica Juan Vicente Milla">
-        <svg width="14" height="27" viewBox="96 126 164 312" aria-hidden="true"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg>
-        <span>Clínica Podológica<br>Juan Vicente Milla</span>
-      </a>
-      <p class="where">Massanassa<br>Valencia</p>
-    </div>
-    <div class="stage"><div class="foot3d" id="logo3d" aria-hidden="true"></div></div>
-    <div class="copy">
-      <h1>Pisa fuerte. <em>Cuida tus pies.</em></h1>
-      <p class="lead">Podología en Massanassa. Avinguda de Blasco Ibáñez, 80.</p>
-      <div class="ctas" id="cta">
-        <a class="btn btn-ghost" href="../preview-definitiva/#contacto">Pedir cita</a>
-        <a class="btn btn-solid" href="tel:+34659193301">Llamar · 659 19 33 01</a>
-      </div>
-      <p class="hint" aria-hidden="true">Desliza para recorrer la clínica</p>
-    </div>
-  </main>
+  <a class="skip" href="#llamar">Ir a llamar</a>
+  <h1 class="sr-only" translate="no">Clínica Podológica Juan Vicente Milla, podología en Massanassa</h1>
+  <div id="world"></div>
+  <svg class="topo" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><symbol id="topo" viewBox="0 0 1600 1000"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-14.0)  scale(0.45) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-12.4)  scale(0.79) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-10.8)  scale(1.13) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-9.2)  scale(1.47) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-7.6)  scale(1.81) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-6.0)  scale(2.15) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-4.4)  scale(2.49) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-2.8)  scale(2.83) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(-1.2)  scale(3.17) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(0.4)  scale(3.51) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(560 620) rotate(2.0)  scale(3.85) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="226" cy="158" r="28" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="226" cy="158" r="37" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="226" cy="158" r="46" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="178" cy="152" r="18" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="178" cy="152" r="27" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="178" cy="152" r="36" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="146" cy="170" r="15" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="146" cy="170" r="24" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="146" cy="170" r="33" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="122" cy="198" r="13" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="122" cy="198" r="22" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="122" cy="198" r="31" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="108" cy="232" r="11" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="108" cy="232" r="20" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="108" cy="232" r="29" transform="translate(560 620) rotate(-14)  scale(1.15) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(12.0) scale(-1,1) scale(0.45) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(10.4) scale(-1,1) scale(0.79) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(8.8) scale(-1,1) scale(1.13) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(7.2) scale(-1,1) scale(1.47) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(5.6) scale(-1,1) scale(1.81) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(4.0) scale(-1,1) scale(2.15) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(2.4) scale(-1,1) scale(2.49) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(0.8) scale(-1,1) scale(2.83) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(-0.8) scale(-1,1) scale(3.17) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(-2.4) scale(-1,1) scale(3.51) translate(-190 -300)"/><path vector-effect="non-scaling-stroke" d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z" transform="translate(1120 380) rotate(-4.0) scale(-1,1) scale(3.85) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="226" cy="158" r="28" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="226" cy="158" r="37" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="226" cy="158" r="46" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="178" cy="152" r="18" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="178" cy="152" r="27" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="178" cy="152" r="36" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="146" cy="170" r="15" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="146" cy="170" r="24" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="146" cy="170" r="33" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="122" cy="198" r="13" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="122" cy="198" r="22" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="122" cy="198" r="31" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="108" cy="232" r="11" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="108" cy="232" r="20" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/><circle vector-effect="non-scaling-stroke" cx="108" cy="232" r="29" transform="translate(1120 380) rotate(12) scale(-1,1) scale(1.15) translate(-190 -300)"/></g></symbol></defs><use href="#topo"/></svg>
+  <p class="name" aria-hidden="true" translate="no">MILLA</p>
+  <div class="trail" aria-hidden="true"><svg viewBox="96 126 164 312" style="left:52%;top:34%"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg><svg viewBox="96 126 164 312" style="left:60%;top:40%"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg><svg viewBox="96 126 164 312" style="left:61%;top:48%"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg><svg viewBox="96 126 164 312" style="left:69%;top:53%"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg><svg viewBox="96 126 164 312" style="left:70%;top:61%"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg><svg viewBox="96 126 164 312" style="left:78%;top:66%"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></svg></div>
+  <div class="foot3d" id="logo3d" aria-hidden="true"></div>
+  <nav class="dock" aria-label="Llamar o cómo llegar">
+    <a class="dock-cita" href="https://www.google.com/maps/search/?api=1&amp;query=39.411802,-0.399875" target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (abre Google Maps)</span></a>
+    <a class="dock-tel" id="llamar" href="tel:+34659193301">Llamar · 659 19 33 01</a>
+  </nav>
 
   <script src="scrub-engine.js"></script>
   <script>
-    // Motor scroll-world (oso95/scroll-world, MIT) con material propio: fotos reales gradadas,
-    // sin clips de vídeo (sin generación ni coste). Con movimiento reducido el motor no anima.
+    // Motor de oso95/scroll-world (MIT) con su propia capa de textos, marca y ruta.
+    // Material propio: fotos reales gradadas de la clínica. Sin clips de vídeo (generarlos
+    // exige Higgsfield/Monid, de pago): el motor funde las fotos con el scroll.
     mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Clínica Podológica Juan Vicente Milla', href: './' },
       crossfade: 0.18,
       sections: [
-        { still: '../preview-v5/img/gabinete-quiropodia.webp', accent: '#8fb1e6', scroll: 1.1 },
-        { still: '../preview-v5/img/gabinete-podologia.webp', accent: '#8fb1e6', scroll: 1.1 },
-        { still: '../preview-v5/img/recepcion.webp', accent: '#8fb1e6', scroll: 1.1 }
+        { id: 'inicio', label: 'Inicio', still: 'bg-hero.webp', accent: '#8fb1e6', scroll: 0.95, linger: 0.15,
+          title: 'Pisa fuerte. Cuida tus pies.',
+          body: 'Clínica Podológica Juan Vicente Milla. Avinguda de Blasco Ibáñez, 80, Massanassa.' },
+        { id: 'gabinete', label: 'Gabinete', still: '../preview-v5/img/gabinete-podologia.webp', accent: '#8fb1e6', scroll: 0.85, linger: 0.2,
+          title: 'Quiropodia, uña encarnada y pie diabético.', body: 'Material esterilizado y seguimiento hasta que el problema esté controlado.' },
+        { id: 'cita', label: 'Cita', still: '../preview-v5/img/recepcion.webp', accent: '#8fb1e6', scroll: 1, linger: 0.3,
+          title: 'Pide cita llamando.', body: 'Te damos la primera hora disponible.',
+          cta: { primary: { label: 'Llamar · 659 19 33 01', href: 'tel:+34659193301' }, secondary: { label: 'Cómo llegar', href: 'https://www.google.com/maps/search/?api=1&query=39.411802,-0.399875' } } }
       ]
     });
   </script>
-  <!-- El pie azul 3D de la v2 (mismo código y librerías ya servidos por la versión definitiva). -->
+  <!-- Pie azul 3D de la v2 (mismo código y librerías que la versión definitiva). -->
   <script src="../preview-definitiva/js/vendor/three.min.js" defer></script>
   <script src="../preview-definitiva/js/vendor/SVGLoader.js" defer></script>
-  <script src="../preview-definitiva/js/logo3d.js" defer></script>
+  <script src="logo3d.js" defer></script>
   <script>
     addEventListener('load', function () {
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (window.initLogo3D) { var api = window.initLogo3D(document.getElementById('logo3d'), { reduce: reduce }); if (api && api.play) api.play(); }
+      if (window.initLogo3D) { var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 126 164 312"><g fill="#7fa5e2"><path d="M180 200C140 205 128 255 134 310C140 370 156 430 196 432C236 432 252 380 250 330C248 280 240 230 214 205C204 197 192 198 180 200Z"/><circle cx="226" cy="158" r="28"/><circle cx="178" cy="152" r="18"/><circle cx="146" cy="170" r="15"/><circle cx="122" cy="198" r="13"/><circle cx="108" cy="232" r="11"/></g></svg>';
+        var api = window.initLogo3D(document.getElementById('logo3d'), { reduce: reduce, svg: svg, minimal: true }); /* Taste: color del material (pared/logo), no azul eléctrico */ if (api && api.play) api.play(); }
     });
   </script>
 </body>
