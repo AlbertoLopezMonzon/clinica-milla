@@ -69,7 +69,7 @@
       <div class="blob blob-2" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="eyebrow hero-fade">Podología en Massanassa</p>
+          <p class="eyebrow hero-fade sr-only">Podología en Massanassa</p>
           <h1 id="headline">
             <span class="line">Pisa fuerte.</span>
             <span class="line">Cuida tus <em>pies.</em></span>
@@ -121,6 +121,7 @@
       </div>
     </section>
 
+    <div class="pisadas pisadas--izq" aria-hidden="true"><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg></div>
     <!-- SERVICIOS (scroll horizontal) -->
     <section class="h-section" id="servicios">
       <div class="h-track" tabindex="0" role="region" aria-label="Tratamientos: se recorre en horizontal con las flechas del teclado">
@@ -283,6 +284,7 @@
       </div>
     </section>
 
+    <div class="pisadas pisadas--der" aria-hidden="true"><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg></div>
     <!-- SOBRE NOSOTROS -->
     <section class="about" id="sobre-nosotros">
       <div class="wrap about-grid">
@@ -362,6 +364,7 @@
 
     <!-- TARIFAS -->
 
+    <div class="pisadas pisadas--izq" aria-hidden="true"><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg></div>
     <!-- FAQ -->
     <section class="faq" id="faq">
       <div class="wrap faq-grid">
@@ -420,6 +423,37 @@
             <a class="btn btn-contorno" href="tel:+34659193301">Llamar</a>
           </div>
         </div>
+        <!-- Formulario de cita: se conecta en js/cita.js (FORM_ENDPOINT). Sin conectar, no envía nada y lo avisa. -->
+        <form class="form" id="formCita" novalidate>
+          <p class="form-titulo">Pide cita por escrito</p>
+          <p class="form-nota form-nota--aviso">Formulario en preparación: todavía no envía mensajes. Mientras tanto, llama al <a href="tel:+34659193301">659 19 33 01</a>.</p>
+          <label class="field"><input type="text" name="nombre" placeholder=" " required autocomplete="name"><span>Nombre</span></label>
+          <label class="field"><input type="tel" name="telefono" placeholder=" " required autocomplete="tel" inputmode="tel"><span>Teléfono</span></label>
+          <label class="campo">Motivo de la cita
+            <select name="motivo" id="formServicio">
+              <option value="Primera consulta">Primera consulta</option>
+              <option value="Quiropodia">Quiropodia (callos, durezas, uñas)</option>
+              <option value="Uña encarnada">Uña encarnada</option>
+              <option value="Estudio de la pisada">Estudio de la pisada</option>
+              <option value="Plantillas a medida">Plantillas a medida</option>
+              <option value="Pie diabético">Revisión de pie diabético</option>
+              <option value="Podología infantil">Podología infantil</option>
+              <option value="Otro motivo">Otro motivo o no lo sé</option>
+            </select>
+          </label>
+          <fieldset class="franja">
+            <legend>¿Cuándo te viene mejor?</legend>
+            <div class="franja-op">
+              <label><input type="radio" name="franja" value="Mañana"><span>Mañana</span></label>
+              <label><input type="radio" name="franja" value="Tarde"><span>Tarde</span></label>
+              <label><input type="radio" name="franja" value="Me da igual"><span>Me da igual</span></label>
+            </div>
+          </fieldset>
+          <label class="field"><textarea name="mensaje" rows="3" placeholder=" "></textarea><span>Qué te molesta (opcional)</span></label>
+          <label class="consent"><input type="checkbox" name="privacidad" required><span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que la clínica use estos datos, incluidos los de salud que escriba, solo para darme cita.</span></label>
+          <button type="submit" class="btn btn-light">Enviar solicitud</button>
+          <p class="form-estado" id="formEstado" role="status" aria-live="polite" tabindex="-1" hidden></p>
+        </form>
       </div>
     </section>
   </main>
@@ -446,5 +480,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/podologia.js" defer></script>
   <script src="js/galeria.js" defer></script>
+  <script src="js/cita.js" defer></script>
+  <script src="js/pisadas.js" defer></script>
 </body>
 </html>

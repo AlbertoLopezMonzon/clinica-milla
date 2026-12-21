@@ -142,3 +142,68 @@ a, button, summary, input, label { touch-action: manipulation; -webkit-tap-highl
 /* Pasada final: el hueco de horario no se estira; en móvil estrecho la galería se desliza (no hay ratón). */
 .hueco { justify-self: start; width: fit-content; }
 @media (max-width: 759px) { .solo-raton { display: none; } }
+
+/* 9 · Formulario de cita restaurado (estilo v2, sin envío fingido; se conecta en js/cita.js).
+   Móvil primero: texto 17 px, campos de 52 px, opciones de 44 px, casilla de 24 px con zona de toque de 44 px. */
+.form { gap: 1.1rem; }
+.form-titulo { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; color: var(--on-deep); }
+.form-nota--aviso { margin: 0; padding: .75rem 1rem; border-radius: 12px; font-size: 1rem !important; line-height: 1.5; color: #ffe2a8 !important; background: rgba(255, 216, 154, .1); border: 1px dashed rgba(255, 216, 154, .55); }
+.form-nota--aviso a { color: #fff; font-weight: 600; }
+.field input, .field textarea { font-size: 1.0625rem !important; min-height: 52px; }
+.field span { font-size: 1.0625rem; }
+.form .campo { font-size: 1rem; }
+.form select { min-height: 52px; font-size: 1.0625rem; }
+.franja legend { font-size: 1rem; }
+.franja span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; font-size: 1rem; }
+.consent { font-size: .95rem; line-height: 1.5; min-height: 44px; align-items: center; }
+.consent input { width: 24px; height: 24px; margin-top: 0; }
+.form .btn { min-height: 52px; }
+.field input:focus-visible, .field textarea:focus-visible, .form select:focus-visible { outline: 3px solid #8cc0ff; outline-offset: 3px; }
+.form-estado { margin: 0; padding: .9rem 1rem; border-radius: 12px; font-size: 1rem; line-height: 1.5; }
+.form-estado:focus { outline: none; }
+.form-estado a { color: #fff; font-weight: 700; }
+.form-estado--aviso, .form-estado--error { color: #ffe2a8; background: rgba(255, 216, 154, .12); border: 1px solid rgba(255, 216, 154, .6); }
+.form-estado--ok { color: #d8f5e3; background: rgba(47, 170, 91, .18); border: 1px solid rgba(47, 170, 91, .6); }
+.form-estado--enviando { color: var(--on-deep-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .form-estado:not([hidden]) { animation: aparece 200ms var(--ease-out); }
+}
+@keyframes aparece { from { opacity: 0; transform: translateY(4px); } }
+
+/* 10 · better-typography (medido en el navegador)
+   - Inter solo se carga en 400/500/600: nada a 700, que el navegador fingía (negrita sintética borrosa).
+   - Subtítulos (h3) con interlínea 1,15 y titulares (h2) 1,02: se leen al partir en varias líneas.
+   - Párrafos con medida máxima de 65 caracteres y sin palabra huérfana al final; subrayados finos de la fuente. */
+strong, b, .dock a, .info a, .franja span { font-weight: 600; }
+h2 { line-height: 1.02; }
+h3 { line-height: 1.15; }
+p { text-wrap: pretty; }
+.huella-res p, .muted, .lead { max-width: 65ch; }
+a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+
+/* 11 · Diagnóstico aplicado: firma «la pisada» y tratamiento común de las fotos reales.
+   Las huellas van alternando pie izquierdo y derecho en diagonal, entre secciones.
+   Visibles por defecto (sin JS o con movimiento reducido); con JS aparecen una vez, paso a paso. */
+.pisadas { position: relative; height: clamp(96px, 14vw, 140px); max-width: 1180px; margin: 0 auto; pointer-events: none; }
+.pisadas svg { position: absolute; width: clamp(22px, 3vw, 32px); height: auto; aspect-ratio: 164 / 312; fill: var(--accent); opacity: .4; }
+.pisadas svg:nth-child(odd) { transform: rotate(78deg); }
+.pisadas svg:nth-child(even) { transform: scaleX(-1) rotate(-78deg); }
+.pisadas--izq svg:nth-child(1) { left: 8%; top: 20%; } .pisadas--izq svg:nth-child(2) { left: 22%; top: 48%; }
+.pisadas--izq svg:nth-child(3) { left: 36%; top: 22%; } .pisadas--izq svg:nth-child(4) { left: 50%; top: 50%; }
+.pisadas--izq svg:nth-child(5) { left: 64%; top: 24%; } .pisadas--izq svg:nth-child(6) { left: 78%; top: 52%; }
+.pisadas--der svg:nth-child(1) { right: 8%; top: 20%; } .pisadas--der svg:nth-child(2) { right: 22%; top: 48%; }
+.pisadas--der svg:nth-child(3) { right: 36%; top: 22%; } .pisadas--der svg:nth-child(4) { right: 50%; top: 50%; }
+.pisadas--der svg:nth-child(5) { right: 64%; top: 24%; } .pisadas--der svg:nth-child(6) { right: 78%; top: 52%; }
+.pisadas--der svg:nth-child(odd) { transform: scaleX(-1) rotate(-78deg) scaleY(-1); }
+.pisadas--der svg:nth-child(even) { transform: rotate(78deg) scaleY(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  .pisadas-js .pisadas svg { opacity: 0; translate: 0 6px; transition: opacity 360ms var(--ease-out), translate 360ms var(--ease-out); }
+  .pisadas-js .pisadas.on svg { opacity: .4; translate: 0 0; }
+  .pisadas-js .pisadas.on svg:nth-child(2) { transition-delay: 110ms; } .pisadas-js .pisadas.on svg:nth-child(3) { transition-delay: 220ms; }
+  .pisadas-js .pisadas.on svg:nth-child(4) { transition-delay: 330ms; } .pisadas-js .pisadas.on svg:nth-child(5) { transition-delay: 440ms; }
+  .pisadas-js .pisadas.on svg:nth-child(6) { transition-delay: 550ms; }
+}
+/* Fotos reales con un mismo gradado (más luz, color algo más frío y contenido): parecen una misma sesión. */
+.acordeon .panel img, .about-card img { filter: brightness(1.08) contrast(1.06) saturate(.86) hue-rotate(-4deg); }
+.panel::before { background: linear-gradient(to top, rgba(6, 24, 44, .92) 12%, rgba(6, 24, 44, .35) 52%, rgba(6, 24, 44, 0) 80%) !important; }
+/* Taste look.mjs pedía el titular en dos líneas; probado y descartado: a ese tamaño pierde la fuerza de la v2. */
