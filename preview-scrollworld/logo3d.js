@@ -89,6 +89,7 @@
     halo.scale.set(haloTam, haloTam, 1); halo.position.set(0, 0, -2.2); root.add(halo); halo.visible = !opts.minimal; /* sin halo brillante en modo minimal */
     var sombra = new THREE.Sprite(new THREE.SpriteMaterial({ map: texHalo, color: 0x000000, transparent: true, opacity: .3, depthWrite: false }));
     sombra.scale.set(2.8, .5, 1); sombra.position.set(0, -1.95, -.4); root.add(sombra);
+    if (opts.detail) { sombra.scale.set(2.1, .34, 1); sombra.material.opacity = .5; } /* R2-3: sombra de contacto más firme */
 
     /* ---------- vectores -> formas -> volumen ---------- */
     var data = new THREE.SVGLoader().parse(opts.svg || LOGO_SVG);
@@ -105,10 +106,20 @@
         });
       }
       THREE.SVGLoader.createShapes(p).forEach(function (shape) {
-        var geo = new THREE.ExtrudeGeometry(shape, {
+        var geo = new THREE.ExtrudeGeometry(shape, opts.detail ? {
+          /* R2-3: canto rodado (bisel ancho y redondo) para acabado de objeto real */
+          depth: 14, curveSegments: 96,
+          bevelEnabled: true, bevelThickness: 10, bevelSize: 8, bevelOffset: -6, bevelSegments: 16
+        } : {
           depth: opts.depth || 24, curveSegments: 36,
           bevelEnabled: true, bevelThickness: 6, bevelSize: 5, bevelOffset: -5, bevelSegments: 8
         });
+        if (opts.detail && THREE.BufferGeometryUtils) {
+          /* superficie lisa: se fusionan los vértices de las costuras y se recalculan las normales */
+          geo.deleteAttribute('uv');
+          geo = THREE.BufferGeometryUtils.mergeVertices(geo, 1e-3);
+          geo.computeVertexNormals();
+        }
         geos.push(geo);
         /* cada pieza un poco más clara, para que el logo no se vea plano */
         var mat = mats[fill].clone();
