@@ -195,3 +195,37 @@ html { scroll-padding-top: 72px; }
   .tupie-texto > .mapa { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
   .tupie-texto > :not(.mapa) { grid-column: 1; }
 }
+
+/* ===== HERO NUEVO «cartel» (sustituye a la portada anterior) =====
+   Taste: una sola idea domina (el pie azul gigante) y el lema cambia de escala a tamaño cartel.
+   scroll-craft (hero por capas): pie detrás, lema delante superpuesto; el pie entra recortado por el borde.
+   Estático: sin bucles ni rotaciones animadas. Fondo claro de la v2. */
+.cartel { position: relative; overflow: hidden; min-height: calc(100svh - 61px); display: flex; align-items: flex-start; padding: 1rem 0 2rem;
+  background: radial-gradient(120% 70% at 85% 95%, #dce9fb 0%, rgba(220, 233, 251, 0) 60%), var(--fondo); }
+.cartel-in { position: relative; z-index: 2; width: min(1180px, 100% - 2.5rem); }
+.cartel h1 { margin: 0; font-size: 1rem; line-height: .8; letter-spacing: -.055em; }
+.cartel h1 span { display: block; }
+.cartel .c-1, .cartel .c-2 { font-size: clamp(6.2rem, 31vw, 16rem); }
+.cartel .c-2 { margin-left: .04em; }
+.cartel .c-3 { margin-top: .5em; font-size: clamp(1.7rem, 7.4vw, 3.4rem); letter-spacing: -.035em; line-height: 1; }
+.cartel .c-3 em { color: var(--accent); }
+.cartel-info { margin-top: 1.1rem; max-width: 22rem; }
+.cartel-que { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+.cartel-donde { margin: .25rem 0 1rem; color: var(--tinta-2); }
+.cartel .btn-llamar { width: 100%; }
+/* el pie gigante: entra por la esquina inferior derecha, inclinado, recortado por el borde */
+.cartel-pie { position: absolute !important; z-index: 1; width: 128vw !important; aspect-ratio: 1; right: -46vw; bottom: -40vw; margin: 0 !important; transform: rotate(-18deg); }
+.cartel-pie .pie-plano { left: 31%; top: 8%; width: 38%; height: 84%; }
+@media (min-width: 900px) {
+  .cartel { align-items: center; padding: 2rem 0; }
+  .cartel .c-1, .cartel .c-2 { font-size: clamp(9rem, 17vw, 17rem); }
+  .cartel .c-3 { font-size: clamp(2.4rem, 3.6vw, 3.6rem); }
+  .cartel-info { margin-top: 1.6rem; }
+  .cartel .btn-llamar { width: auto; }
+  .cartel-pie { width: min(78vw, 1100px) !important; right: -10vw; bottom: -34vh; }
+}
+/* Iteración móvil del cartel: margen al borde en «fuerte.» y pie más dominante, sin tapar «Llamar». */
+@media (max-width: 899px) {
+  .cartel .c-1, .cartel .c-2 { font-size: clamp(5.6rem, 28.5vw, 9rem); }
+  .cartel-pie { width: 150vw !important; right: -62vw; bottom: -52vw; }
+}
