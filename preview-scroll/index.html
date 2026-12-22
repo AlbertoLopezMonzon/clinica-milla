@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Podología en movimiento · Clínica Podológica Juan Vicente Milla</title>
+  <meta name="description" content="Clínica de podología en Massanassa: quiropodia, estudio de la pisada, plantillas a medida, uña encarnada, pie diabético y podología infantil. Pide cita en el 659 193 301.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1c0833">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#cita">Saltar a pedir cita</a>
+
+  <!-- fondo: un degradado por escena, se funden por opacidad -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__layer" style="opacity:1"></div><div class="bg__layer"></div><div class="bg__layer"></div>
+    <div class="bg__layer"></div><div class="bg__layer"></div><div class="bg__layer"></div>
+  </div>
+
+  <p class="hero-type hero-type--back" aria-hidden="true">Podología</p>
+  <canvas class="stage3d" aria-hidden="true"></canvas>
+  <div class="posters" aria-hidden="true">
+    <img class="is-on" src="img/escena-1.webp" width="1200" height="900" alt="" fetchpriority="high">
+    <img data-src="img/escena-2.webp" width="1200" height="900" alt="">
+    <img data-src="img/escena-3.webp" width="1200" height="900" alt="">
+    <img data-src="img/escena-4.webp" width="1200" height="900" alt="">
+    <img data-src="img/escena-5.webp" width="1200" height="900" alt="">
+    <img data-src="img/escena-6.webp" width="1200" height="900" alt="">
+  </div>
+  <p class="hero-type hero-type--front" aria-hidden="true">en movimiento</p>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <p class="brand">Clínica Podológica<br><strong>Juan Vicente Milla</strong></p>
+    <a class="top__link" href="../">Ver la web completa</a>
+    <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+  </header>
+
+  <nav class="rail" aria-label="Escenas">
+    <a href="#inicio" aria-current="step"><span>Inicio</span></a>
+    <a href="#quiropodia"><span>Quiropodia</span></a>
+    <a href="#pisada"><span>Pisada y plantillas</span></a>
+    <a href="#unas"><span>Uñas y dedos</span></a>
+    <a href="#prevencion"><span>Pie diabético</span></a>
+    <a href="#cita"><span>Pide cita</span></a>
+  </nav>
+
+  <main>
+    <section class="scene scene--hero" id="inicio" data-scene="0" aria-labelledby="t-inicio">
+      <h1 id="t-inicio" class="visually-hidden">Podología en movimiento. Clínica Podológica Juan Vicente Milla, en Massanassa</h1>
+      <div class="panel panel--hero">
+        <p class="panel__lead">Cuidamos tus pies en Massanassa, del primer paso al último.</p>
+        <p class="hint" aria-hidden="true">Desliza para recorrer el pie</p>
+      </div>
+    </section>
+
+    <section class="scene" id="quiropodia" data-scene="1" aria-labelledby="t-quiro">
+      <div class="panel panel--left">
+        <p class="panel__kicker">Quiropodia</p>
+        <h2 id="t-quiro" class="panel__title">Pisar sin molestias</h2>
+        <p>Tratamos durezas, callos y uñas que molestan al caminar.</p>
+      </div>
+    </section>
+
+    <section class="scene scene--long" id="pisada" data-scene="2" aria-labelledby="t-pisada">
+      <div class="panel panel--right">
+        <p class="panel__kicker">Estudio de la pisada · Plantillas a medida</p>
+        <h2 id="t-pisada" class="panel__title">Así pisas</h2>
+        <p>Analizamos cómo apoyas el pie, del talón a los dedos. Si lo necesitas, diseñamos plantillas a medida para repartir mejor la carga.</p>
+        <p class="panel__note">Mapa de presiones ilustrativo.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="unas" data-scene="3" aria-labelledby="t-unas">
+      <div class="panel panel--left">
+        <p class="panel__kicker">Uña encarnada</p>
+        <h2 id="t-unas" class="panel__title">Uñas y dedos, de cerca</h2>
+        <p>Revisamos y tratamos la uña encarnada en consulta, y te explicamos cómo cortar y cuidar las uñas en casa.</p>
+      </div>
+    </section>
+
+    <section class="scene scene--long" id="prevencion" data-scene="4" aria-labelledby="t-prev">
+      <div class="panel panel--right">
+        <p class="panel__kicker">Pie diabético · Podología infantil</p>
+        <h2 id="t-prev" class="panel__title">Prevenir a tiempo</h2>
+        <p>Revisiones del pie diabético para vigilar la piel, las uñas y la sensibilidad. Y también cuidamos los primeros pasos: podología infantil.</p>
+      </div>
+    </section>
+
+    <section class="scene scene--end" id="cita" data-scene="5" aria-labelledby="t-cita">
+      <div class="panel panel--left panel--contact">
+        <p class="panel__kicker">Clínica Podológica Juan Vicente Milla</p>
+        <h2 id="t-cita" class="panel__title">Pide tu cita</h2>
+        <div class="actions">
+          <a class="btn btn--solid" href="tel:+34659193301">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            <span>Llamar al 659 193 301</span>
+          </a>
+          <a class="btn btn--line" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita%20en%20la%20cl%C3%ADnica." target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 1 1-3.6 13l-.3-.2-2.3.6.6-2.2-.2-.3A7 7 0 0 1 12 5z"/></svg>
+            <span>WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></span>
+          </a>
+        </div>
+        <address class="address">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Avinguda%20Blasco%20Ib%C3%A1%C3%B1ez%2080%2C%2046470%20Massanassa" target="_blank" rel="noopener">Avinguda Blasco Ibáñez, 80 · 46470 Massanassa<span class="visually-hidden"> (mapa, se abre en otra pestaña)</span></a>
+        </address>
+        <ul class="services" aria-label="Servicios">
+          <li>Quiropodia</li><li>Estudio de la pisada</li><li>Plantillas a medida</li>
+          <li>Uña encarnada</li><li>Pie diabético</li><li>Podología infantil</li>
+        </ul>
+        <a class="more" href="../">Ver la web completa de la clínica</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
