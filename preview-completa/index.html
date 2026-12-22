@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Podólogo en Massanassa · Clínica Podológica Juan Vicente Milla</title>
+  <meta name="description" content="Podología en Massanassa: quiropodia, estudio de la pisada, plantillas a medida, uña encarnada, pie diabético y podología infantil. Pide cita: 659 193 301.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1c0833">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/escena-inicio-800.webp" imagesrcset="img/escena-inicio-800.webp 800w, img/escena-inicio.webp 1200w" imagesizes="(max-width: 899px) 100vw, 60vw" fetchpriority="high">
+  <link rel="preload" href="fonts/manrope-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["MedicalClinic", "LocalBusiness"],
+        "medicalSpecialty": "Podiatric",
+        "@id": "https://albertolopezmonzon.github.io/clinica-milla/#clinica",
+        "name": "Clínica Podológica Juan Vicente Milla",
+        "url": "https://albertolopezmonzon.github.io/clinica-milla/",
+        "telephone": "+34659193301",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avinguda de Blasco Ibáñez, 80",
+          "postalCode": "46470",
+          "addressLocality": "Massanassa",
+          "addressRegion": "Valencia",
+          "addressCountry": "ES"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "¿Duele el tratamiento?", "acceptedAnswer": { "@type": "Answer", "text": "Trabajamos con técnicas suaves y, si hace falta, con anestesia local. Si algo molesta, paramos." } },
+          { "@type": "Question", "name": "¿Necesito cita previa?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, para dedicarte el tiempo que necesitas. Pide cita y te indicamos la disponibilidad." } },
+          { "@type": "Question", "name": "¿Cuánto dura la primera consulta?", "acceptedAnswer": { "@type": "Answer", "text": "Entre 30 y 45 minutos: exploración, diagnóstico y, si procede, primer tratamiento." } },
+          { "@type": "Question", "name": "¿Hacéis plantillas para deporte?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Las diseñamos según tu pisada y la actividad que practiques, y las revisamos después." } },
+          { "@type": "Question", "name": "¿Qué llevo a la primera visita?", "acceptedAnswer": { "@type": "Answer", "text": "El calzado que más usas y, si tienes plantillas o informes anteriores, tráelos. Si tomas medicación o tienes diabetes, avísanos al pedir la cita." } },
+          { "@type": "Question", "name": "¿Atendéis a niños?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Revisamos la pisada y el crecimiento desde edades tempranas, con calma y adaptando la consulta a los más pequeños." } },
+          { "@type": "Question", "name": "¿Puedo ir si soy diabético?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, y conviene que hagas revisiones periódicas. Exploramos la sensibilidad y la circulación y te enseñamos a cuidar tus pies en casa." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- capas fijas: fondo, palabra de portada, 3D, pósters y grano. Todas decorativas. -->
+  <div class="bg" aria-hidden="true"></div>
+  <p class="hero-word hero-word--back" aria-hidden="true">Podología</p>
+  <canvas class="stage3d" aria-hidden="true"></canvas>
+  <div class="posters" aria-hidden="true">
+    <img data-scene="inicio" class="is-on" src="img/escena-inicio-800.webp" srcset="img/escena-inicio-800.webp 800w, img/escena-inicio.webp 1200w" sizes="(max-width: 899px) 100vw, 60vw" width="1200" height="900" alt="" decoding="async" fetchpriority="high">
+    <img data-scene="pisada" data-src="img/escena-pisada.webp" width="1200" height="900" alt="" decoding="async">
+    <img data-scene="contacto" data-src="img/escena-contacto.webp" width="1200" height="900" alt="" decoding="async">
+  </div>
+  <p class="hero-word hero-word--front" aria-hidden="true">en movimiento</p>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#inicio">Clínica Podológica<br><strong>Juan Vicente Milla</strong></a>
+    <nav class="menu" aria-label="Secciones">
+      <button class="menu__toggle" type="button" aria-expanded="false" aria-controls="menu-lista">Secciones</button>
+      <ul class="menu__list" id="menu-lista" role="list">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#pisada">Pisada</a></li>
+        <li><a href="#primera-visita">Primera visita</a></li>
+        <li><a href="#clinica">La clínica</a></li>
+        <li><a href="#dudas">Dudas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 1 · PORTADA (3D) -->
+    <section class="sec sec--3d sec--hero" id="inicio" data-3d aria-labelledby="t-inicio">
+      <div class="hero">
+        <p class="hero__place">Podólogo en Massanassa</p>
+        <h1 id="t-inicio" class="hero__title">Pisa fuerte.<br>Cuida tus pies.</h1>
+        <p class="hero__lead">Tus pies te llevan cada día. En la Clínica Podológica Juan Vicente Milla te damos un diagnóstico claro, un tratamiento adaptado a tu caso y un trato cercano.</p>
+        <div class="actions">
+          <a class="btn btn--solid" href="tel:+34659193301"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg><span>Llamar ahora</span></a>
+          <a class="btn btn--line" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Pedir cita por WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
+        </div>
+        <p class="hero__where">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Avinguda%20de%20Blasco%20Ib%C3%A1%C3%B1ez%2080%2C%2046470%20Massanassa" target="_blank" rel="noopener">Avinguda de Blasco Ibáñez, 80 · Massanassa<span class="visually-hidden"> (cómo llegar, se abre en otra pestaña)</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2 · SERVICIOS -->
+    <section class="sec sec--light" id="servicios" aria-labelledby="t-servicios">
+      <p class="chapter" aria-hidden="true">Servicios</p>
+      <div class="wrap">
+        <h2 id="t-servicios" class="sec__title">Lo que tus pies necesitan</h2>
+        <ul class="services" role="list">
+          <li class="service">
+            <h3>Quiropodia</h3>
+            <p>Callos, durezas, hongos y uñas, tratados con material esterilizado.</p>
+            <a class="service__cta" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita para quiropodia<span class="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span></a>
+          </li>
+          <li class="service">
+            <h3>Estudio de la pisada</h3>
+            <p>Análisis biomecánico en plataforma para buscar el origen de tus molestias, no solo calmarlas.</p>
+            <a class="service__cta" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita para estudio de la pisada<span class="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span></a>
+          </li>
+          <li class="service">
+            <h3>Plantillas a medida</h3>
+            <p>Plantillas personalizadas para trabajar de pie, correr o caminar con más comodidad.</p>
+            <a class="service__cta" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita para plantillas<span class="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span></a>
+          </li>
+          <li class="service">
+            <h3>Uña encarnada</h3>
+            <p>Tratamiento adecuado a cada caso, con seguimiento hasta que esté controlada.</p>
+            <a class="service__cta" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita por uña encarnada<span class="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span></a>
+          </li>
+          <li class="service">
+            <h3>Pie diabético</h3>
+            <p>Revisiones periódicas para vigilar el estado del pie y detectar cambios a tiempo.</p>
+            <a class="service__cta" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita para revisión de pie diabético<span class="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span></a>
+          </li>
+          <li class="service">
+            <h3>Podología infantil</h3>
+            <p>Revisión temprana de la pisada y el crecimiento de los más pequeños, con paciencia.</p>
+            <a class="service__cta" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita para un niño o una niña<span class="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 · SEÑALES PARA NO ESPERAR -->
+    <section class="sec sec--alert" id="no-esperes" aria-labelledby="t-alerta">
+      <div class="wrap">
+        <h2 id="t-alerta" class="sec__title">Si notas esto, llámanos</h2>
+        <ul class="alert-list" role="list">
+          <li>Una herida o llaga que no cicatriza, con enrojecimiento, calor o pus.</li>
+          <li>Dolor intenso al apoyar o hinchazón después de un golpe.</li>
+          <li>Cambio de color en el pie, hormigueo o pérdida de sensibilidad.</li>
+          <li>Cualquier cambio en el pie si eres diabético o tienes mala circulación.</li>
+        </ul>
+        <a class="btn btn--amber" href="tel:+34659193301"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg><span>Llamar al 659 193 301</span></a>
+        <p class="small">Información orientativa. No sustituye a una consulta con el podólogo. Si es una urgencia, llama al 112.</p>
+      </div>
+    </section>
+
+    <!-- 4 · PISADA (3D, momento cumbre) -->
+    <section class="sec sec--3d sec--pin" id="pisada" data-3d aria-labelledby="t-pisada">
+      <p class="giant giant--pin" aria-hidden="true">Pisada</p>
+      <div class="pin">
+        <div class="card">
+          <h2 id="t-pisada" class="sec__title">Mira cómo pisas</h2>
+          <p>Analizamos cómo apoyas el pie en plataforma, del talón a los dedos. Si las necesitas, diseñamos plantillas a medida y las revisamos después.</p>
+          <ol class="legend" aria-hidden="true">
+            <li data-at="0.12">Talón</li><li data-at="0.42">Arco</li><li data-at="0.66">Antepié</li><li data-at="0.88">Dedos</li>
+          </ol>
+          <p class="small">Mapa de presiones ilustrativo, no es una medición.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b · PRUEBA EN CASA (después de la escena fijada, para no solaparse con ella) -->
+    <section class="sec sec--deep sec--tip" id="huella">
+      <div class="wrap wrap--narrow">
+        <h2 id="t-huella" class="sec__title sec__title--sm">Prueba en casa: la huella mojada</h2>
+        <p class="sec__lead">Moja la planta del pie, pisa un papel o un suelo oscuro y mira cómo queda tu huella. Si apenas se marca la parte central, o se marca entera, coméntalo en consulta.</p>
+        <a class="service__cta service__cta--dark" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita para estudio de la pisada<span class="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span></a>
+      </div>
+    </section>
+
+    <!-- 5 · PRIMERA VISITA -->
+    <section class="sec sec--deep" id="primera-visita" aria-labelledby="t-visita">
+      <p class="chapter chapter--dark" aria-hidden="true">Visita</p>
+      <div class="wrap">
+        <h2 id="t-visita" class="sec__title">Tu primera visita, paso a paso</h2>
+        <p class="sec__lead">Te explicamos qué te pasa, qué hacemos y cuánto cuesta antes de empezar.</p>
+        <ol class="steps">
+          <li><h3>Te escuchamos</h3><p>Cuéntanos qué te molesta, desde cuándo y cómo afecta a tu día a día.</p></li>
+          <li><h3>Exploramos</h3><p>Revisión completa del pie y, si hace falta, estudio de la pisada.</p></li>
+          <li><h3>Tratamos</h3><p>Te explicamos el diagnóstico y el plan de tratamiento en la misma visita.</p></li>
+          <li><h3>Te acompañamos</h3><p>Revisiones y consejos para cuidar tus pies después.</p></li>
+        </ol>
+        <p class="quote">«Un buen tratamiento empieza escuchando.»</p>
+      </div>
+    </section>
+
+    <!-- 6 · LA CLÍNICA -->
+    <section class="sec sec--bone" id="clinica" aria-labelledby="t-clinica">
+      <p class="chapter chapter--bone" aria-hidden="true">La clínica</p>
+      <div class="wrap">
+        <h2 id="t-clinica" class="sec__title">Así es la consulta</h2>
+        <p class="sec__lead">Luminosa, tranquila y equipada para diagnosticar y tratar en la misma visita.</p>
+        <ul class="rooms" role="list">
+          <li><figure><img src="img/clinica/recepcion-640.webp" srcset="img/clinica/recepcion-640.webp 640w, img/clinica/recepcion-1080.webp 1080w" sizes="(max-width: 599px) 92vw, (max-width: 1099px) 45vw, 340px" width="640" height="853" alt="Recepción de la clínica, luminosa, con el mostrador de atención" loading="lazy" decoding="async"><figcaption><strong>Recepción</strong> Te recibimos con calma, en un espacio luminoso.</figcaption></figure></li>
+          <li><figure><img src="img/clinica/gabinete-quiropodia-640.webp" srcset="img/clinica/gabinete-quiropodia-640.webp 640w, img/clinica/gabinete-quiropodia-1080.webp 1080w" sizes="(max-width: 599px) 92vw, (max-width: 1099px) 45vw, 340px" width="640" height="853" alt="Gabinete de quiropodia con sillón podológico y lámpara de exploración" loading="lazy" decoding="async"><figcaption><strong>Gabinete de quiropodia</strong> Sillón podológico, lámpara de exploración y el material a mano.</figcaption></figure></li>
+          <li><figure><img src="img/clinica/consulta-ecografia-640.webp" srcset="img/clinica/consulta-ecografia-640.webp 640w, img/clinica/consulta-ecografia-1080.webp 1080w" sizes="(max-width: 599px) 92vw, (max-width: 1099px) 45vw, 340px" width="640" height="853" alt="Consulta con mesa, camilla y ecógrafo para explorar el pie" loading="lazy" decoding="async"><figcaption><strong>Consulta y ecografía</strong> Hablamos, exploramos y, si hace falta, vemos el pie por dentro con ecografía.</figcaption></figure></li>
+          <li><figure><img src="img/clinica/gabinete-podologia-640.webp" srcset="img/clinica/gabinete-podologia-640.webp 640w, img/clinica/gabinete-podologia-1080.webp 1080w" sizes="(max-width: 599px) 92vw, (max-width: 1099px) 45vw, 340px" width="640" height="853" alt="Gabinete de podología con sillón eléctrico y lupa de aumento" loading="lazy" decoding="async"><figcaption><strong>Gabinete de podología</strong> Sillón eléctrico, lupa de aumento y carro auxiliar para los tratamientos más delicados.</figcaption></figure></li>
+          <li><figure><img src="img/clinica/sala-biomecanica-640.webp" srcset="img/clinica/sala-biomecanica-640.webp 640w, img/clinica/sala-biomecanica-1080.webp 1080w" sizes="(max-width: 599px) 92vw, (max-width: 1099px) 45vw, 340px" width="640" height="853" alt="Sala de biomecánica con camilla, ecógrafo y cinta" loading="lazy" decoding="async"><figcaption><strong>Sala de biomecánica</strong> Camilla, ecógrafo y cinta para estudiar cómo pisas.</figcaption></figure></li>
+          <li><figure><img src="img/clinica/bienvenida-640.webp" srcset="img/clinica/bienvenida-640.webp 640w, img/clinica/bienvenida-1080.webp 1080w" sizes="(max-width: 599px) 92vw, (max-width: 1099px) 45vw, 340px" width="640" height="853" alt="Pasillo de bienvenida de la clínica" loading="lazy" decoding="async"><figcaption><strong>Bienvenida</strong> Un pasillo que ya te dice a qué hemos venido: cuidar tus pies.</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7 · SOBRE NOSOTROS -->
+    <section class="sec sec--bone sec--about" id="nosotros">
+      <div class="wrap wrap--narrow">
+        <h2 id="t-nosotros" class="sec__title">Una clínica de barrio, con atención profesional</h2>
+        <p class="sec__lead">Merecen un podólogo que escuche, explique y te acompañe durante todo el tratamiento.</p>
+        <ul class="facts" role="list">
+          <li>Material esterilizado en cada consulta</li>
+          <li>Atención personalizada</li>
+          <li>Presupuesto claro antes de empezar</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8 · DUDAS -->
+    <section class="sec sec--bone" id="dudas" aria-labelledby="t-dudas">
+      <p class="chapter chapter--bone" aria-hidden="true">Dudas</p>
+      <div class="wrap wrap--narrow">
+        <h2 id="t-dudas" class="sec__title">Dudas habituales</h2>
+        <div class="faq">
+          <details><summary>¿Duele el tratamiento?</summary><p>Trabajamos con técnicas suaves y, si hace falta, con anestesia local. Si algo molesta, paramos.</p></details>
+          <details><summary>¿Necesito cita previa?</summary><p>Sí, para dedicarte el tiempo que necesitas. Pide cita y te indicamos la disponibilidad.</p></details>
+          <details><summary>¿Cuánto dura la primera consulta?</summary><p>Entre 30 y 45 minutos: exploración, diagnóstico y, si procede, primer tratamiento.</p></details>
+          <details><summary>¿Hacéis plantillas para deporte?</summary><p>Sí. Las diseñamos según tu pisada y la actividad que practiques, y las revisamos después.</p></details>
+          <details><summary>¿Qué llevo a la primera visita?</summary><p>El calzado que más usas y, si tienes plantillas o informes anteriores, tráelos. Si tomas medicación o tienes diabetes, avísanos al pedir la cita.</p></details>
+          <details><summary>¿Atendéis a niños?</summary><p>Sí. Revisamos la pisada y el crecimiento desde edades tempranas, con calma y adaptando la consulta a los más pequeños.</p></details>
+          <details><summary>¿Puedo ir si soy diabético?</summary><p>Sí, y conviene que hagas revisiones periódicas. Exploramos la sensibilidad y la circulación y te enseñamos a cuidar tus pies en casa.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · CONTACTO (3D) -->
+    <section class="sec sec--3d sec--contact" id="contacto" data-3d aria-labelledby="t-contacto">
+      <p class="giant giant--contact" aria-hidden="true">Aquí</p>
+      <div class="card card--contact">
+        <h2 id="t-contacto" class="sec__title">El siguiente paso empieza aquí</h2>
+        <p>Llámanos o escríbenos por WhatsApp para pedir cita previa y te indicamos la disponibilidad.</p>
+        <div class="actions">
+          <a class="btn btn--solid" href="tel:+34659193301"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg><span>Llamar al 659 193 301</span></a>
+          <a class="btn btn--line" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Pedir cita por WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
+        </div>
+        <p class="small">Si no podemos contestar al teléfono, escríbenos por WhatsApp. Cuéntanos solo lo necesario para la cita: los detalles de salud, mejor en consulta.</p>
+        <address class="where">
+          <strong>Clínica Podológica Juan Vicente Milla</strong>
+          Avinguda de Blasco Ibáñez, 80 · 46470 Massanassa (Valencia)
+          <a class="btn btn--line btn--small" href="https://www.google.com/maps/search/?api=1&amp;query=Avinguda%20de%20Blasco%20Ib%C3%A1%C3%B1ez%2080%2C%2046470%20Massanassa" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg><span>Cómo llegar<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
+        </address>
+        <a class="more" href="../">Ver la web completa de la clínica</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- barra fija de contacto: aparece al dejar la portada y no se oculta después -->
+  <nav class="quick" aria-label="Pedir cita">
+    <a class="quick__btn quick__btn--tel" href="tel:+34659193301"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg><span>Llamar</span></a>
+    <a class="quick__btn" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
+  </nav>
+
+  <footer class="foot">
+    <p>Clínica Podológica Juan Vicente Milla · Avinguda de Blasco Ibáñez, 80 · 46470 Massanassa · <a href="tel:+34659193301">659 193 301</a></p>
+    <ul class="foot__links" role="list">
+      <li><a href="../aviso-legal.html">Aviso legal</a></li>
+      <li><a href="../privacidad.html">Privacidad</a></li>
+      <li><a href="../cookies.html">Cookies</a></li>
+      <li><a href="../">Web completa</a></li>
+    </ul>
+  </footer>
+
+
+  <svg class="visually-hidden" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 1 1-3.6 13l-.3-.2-2.3.6.6-2.2-.2-.3A7 7 0 0 1 12 5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  </svg>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
