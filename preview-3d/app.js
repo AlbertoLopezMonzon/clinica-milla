@@ -157,7 +157,7 @@ async function start() {
   trackPointer(pointer);
 
   const clock = new THREE.Clock();
-  let spin = posterMode ? 2.2 : 1.4;
+  let spin = 1.4; // mismo ángulo que la imagen fija, para que el fundido no salte
   let running = false;
 
   const pose = () => {

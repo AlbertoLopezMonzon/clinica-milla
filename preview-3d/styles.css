@@ -143,19 +143,24 @@ a { color: inherit; }
   position: fixed; inset: 0;
   margin: 0;
   z-index: 2;
+  overflow: hidden;
   pointer-events: none;
 }
-.model__poster, .model__canvas {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-}
+.model__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* La imagen fija se generó a 1200×900 con el encuadre de escritorio (--model-fill-h 0.74, centro 0.46).
+   Se escala para que el pie quede del mismo tamaño y en el mismo sitio que el modelo 3D. */
 .model__poster {
-  object-fit: contain;
-  object-position: 50% 46%;
-  padding: 22dvh 4vw 38dvh;
-  transition: opacity 0.9s var(--ease);
+  --poster-h: calc(var(--model-fill-h) / 0.74 * 100dvh);
+  position: absolute;
+  left: 50%;
+  top: calc(var(--model-y) * 100dvh - 0.46 * var(--poster-h));
+  height: var(--poster-h);
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  transition: opacity 0.4s var(--ease);
 }
-.model__canvas { opacity: 0; transition: opacity 1.1s var(--ease); }
+.model__canvas { opacity: 0; transition: opacity 0.8s var(--ease); }
 .is-3d .model__canvas { opacity: 1; }
 .is-3d .model__poster { opacity: 0; }
 
@@ -217,7 +222,6 @@ a { color: inherit; }
   :root { --model-y: 0.46; --model-fill-h: 0.74; --model-fill-w: 0.62; }
   .title__back { top: 43dvh; font-size: min(17vw, 30dvh); }
   .title__front { top: 62dvh; font-size: min(9vw, 17dvh); }
-  .model__poster { padding: 16dvh 22vw 22dvh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
