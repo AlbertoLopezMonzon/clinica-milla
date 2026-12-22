@@ -57,18 +57,15 @@
 
   <!-- capas fijas: fondo, palabra de portada, 3D, pósters y grano. Todas decorativas. -->
   <div class="bg" aria-hidden="true"></div>
-  <p class="hero-word hero-word--back" aria-hidden="true">Podología</p>
   <canvas class="stage3d" aria-hidden="true"></canvas>
   <div class="posters" aria-hidden="true">
     <img data-scene="inicio" class="is-on" src="img/escena-inicio-800.webp" srcset="img/escena-inicio-800.webp 800w, img/escena-inicio.webp 1200w" sizes="(max-width: 899px) 100vw, 60vw" width="1200" height="900" alt="" decoding="async" fetchpriority="high">
     <img data-scene="pisada" data-src="img/escena-pisada.webp" width="1200" height="900" alt="" decoding="async">
-    <img data-scene="contacto" data-src="img/escena-contacto.webp" width="1200" height="900" alt="" decoding="async">
   </div>
-  <p class="hero-word hero-word--front" aria-hidden="true">en movimiento</p>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="top">
-    <a class="brand" href="#inicio">Clínica Podológica<br><strong>Juan Vicente Milla</strong></a>
+    <a class="brand" href="#inicio"><span>Clínica Podológica</span> <strong>Juan Vicente Milla</strong></a>
     <nav class="menu" aria-label="Secciones">
       <button class="menu__toggle" type="button" aria-expanded="false" aria-controls="menu-lista">Secciones</button>
       <ul class="menu__list" id="menu-lista" role="list">
@@ -87,9 +84,14 @@
     <!-- 1 · PORTADA (3D) -->
     <section class="sec sec--3d sec--hero" id="inicio" data-3d aria-labelledby="t-inicio">
       <div class="hero">
-        <p class="hero__place">Podólogo en Massanassa</p>
-        <h1 id="t-inicio" class="hero__title">Pisa fuerte.<br>Cuida tus pies.</h1>
-        <p class="hero__lead">Tus pies te llevan cada día. En la Clínica Podológica Juan Vicente Milla te damos un diagnóstico claro, un tratamiento adaptado a tu caso y un trato cercano.</p>
+        <h1 class="masthead" id="t-inicio">
+          <span class="masthead__kicker">Clínica Podológica</span>
+          <span class="masthead__name"><span>Juan Vicente</span> <span>Milla</span></span>
+          <span class="masthead__place">Podólogo en Massanassa</span>
+        </h1>
+        <div class="hero__stage" aria-hidden="true"></div>
+        <p class="hero__tagline">Pisa fuerte.<br>Cuida tus pies.</p>
+        <p class="hero__lead">Tus pies te llevan cada día. Te damos un diagnóstico claro, un tratamiento adaptado a tu caso y un trato cercano.</p>
         <div class="actions">
           <a class="btn btn--solid" href="tel:+34659193301"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg><span>Llamar ahora</span></a>
           <a class="btn btn--line" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Pedir cita por WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
@@ -242,23 +244,30 @@
       </div>
     </section>
 
-    <!-- 9 · CONTACTO (3D) -->
-    <section class="sec sec--3d sec--contact" id="contacto" data-3d aria-labelledby="t-contacto">
-      <p class="giant giant--contact" aria-hidden="true">Aquí</p>
-      <div class="card card--contact">
-        <h2 id="t-contacto" class="sec__title">El siguiente paso empieza aquí</h2>
-        <p>Llámanos o escríbenos por WhatsApp para pedir cita previa y te indicamos la disponibilidad.</p>
-        <div class="actions">
-          <a class="btn btn--solid" href="tel:+34659193301"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg><span>Llamar al 659 193 301</span></a>
-          <a class="btn btn--line" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Pedir cita por WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
+    <!-- 9 · CONTACTO (sin 3D: firma, foto real y la huella de la pisada) -->
+    <section class="sec sec--deep sec--contact" id="contacto" aria-labelledby="t-contacto">
+      <div class="wrap contact">
+        <div class="contact__text">
+          <h2 id="t-contacto" class="sec__title">El siguiente paso empieza aquí</h2>
+          <p class="signature" aria-hidden="true"><span>Clínica Podológica</span>Juan Vicente Milla</p>
+          <p class="contact__lead">Llámanos o escríbenos por WhatsApp para pedir cita previa y te indicamos la disponibilidad.</p>
+          <div class="actions">
+            <a class="btn btn--solid" href="tel:+34659193301"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg><span>Llamar al 659 193 301</span></a>
+            <a class="btn btn--line" href="https://wa.me/34659193301?text=Hola%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Pedir cita por WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
+          </div>
+          <p class="small">Si no podemos contestar al teléfono, escríbenos por WhatsApp. Cuéntanos solo lo necesario para la cita: los detalles de salud, mejor en consulta.</p>
+          <address class="where">
+            <strong>Clínica Podológica Juan Vicente Milla</strong>
+            Avinguda de Blasco Ibáñez, 80 · 46470 Massanassa (Valencia)
+            <a class="btn btn--line btn--small" href="https://www.google.com/maps/search/?api=1&amp;query=Avinguda%20de%20Blasco%20Ib%C3%A1%C3%B1ez%2080%2C%2046470%20Massanassa" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg><span>Cómo llegar<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
+          </address>
+          <a class="more" href="../">Ver la web completa de la clínica</a>
         </div>
-        <p class="small">Si no podemos contestar al teléfono, escríbenos por WhatsApp. Cuéntanos solo lo necesario para la cita: los detalles de salud, mejor en consulta.</p>
-        <address class="where">
-          <strong>Clínica Podológica Juan Vicente Milla</strong>
-          Avinguda de Blasco Ibáñez, 80 · 46470 Massanassa (Valencia)
-          <a class="btn btn--line btn--small" href="https://www.google.com/maps/search/?api=1&amp;query=Avinguda%20de%20Blasco%20Ib%C3%A1%C3%B1ez%2080%2C%2046470%20Massanassa" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg><span>Cómo llegar<span class="visually-hidden"> (se abre en otra pestaña)</span></span></a>
-        </address>
-        <a class="more" href="../">Ver la web completa de la clínica</a>
+        <figure class="contact__photo">
+          <img src="img/clinica/recepcion-640.webp" srcset="img/clinica/recepcion-640.webp 640w, img/clinica/recepcion-1080.webp 1080w" sizes="(max-width: 899px) 92vw, 420px" width="640" height="853" alt="Recepción de la Clínica Podológica Juan Vicente Milla" loading="lazy" decoding="async">
+          <img class="contact__print" src="img/huella.webp" width="900" height="1200" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <figcaption>Te esperamos en la recepción.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -271,6 +280,7 @@
 
   <footer class="foot">
     <p>Clínica Podológica Juan Vicente Milla · Avinguda de Blasco Ibáñez, 80 · 46470 Massanassa · <a href="tel:+34659193301">659 193 301</a></p>
+    <p class="foot__credit">Modelo de huesos del pie: «<a href="https://3d.nih.gov/entries/3DPX-016821/2" target="_blank" rel="noopener">Foot Bones_Human Skeleton</a>», de My Segmenter (NIH 3D), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; adaptado (reflejado, orientado y simplificado). Pie con piel basado en MakeHuman (CC0).</p>
     <ul class="foot__links" role="list">
       <li><a href="../aviso-legal.html">Aviso legal</a></li>
       <li><a href="../privacidad.html">Privacidad</a></li>

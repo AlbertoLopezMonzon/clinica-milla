@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const MAX_DPR_DESKTOP = 1.75;
 const MAX_DPR_TOUCH = 1.5;      // móvil: menos píxeles, menos batería
 const LOAD_TIMEOUT_MS = 12000;  // si el modelo no llega, se queda el póster
+const LILAC = new THREE.Color('#9b6bff');   // tinte de la silueta morada
 const FOV = 28;
 const FADE_BAND = 0.08;   // m: la pierna se desvanece en esta franja antes del corte
 
@@ -31,6 +32,8 @@ function skinMaterial(source, topY, isNail) {
   });
   m.name = source.name;
   m.userData.fade = { value: topY };
+  m.userData.baseColor = m.color.clone();
+  m.userData.baseSheen = m.sheen;
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uTopY = m.userData.fade;
     shader.vertexShader = shader.vertexShader
@@ -152,7 +155,7 @@ function withTimeout(promise, ms) {
   return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
 }
 
-export async function createScene(canvas, modelUrl, { preserve = false, onLost = () => {}, onRestored = () => {} } = {}) {
+export async function createScene(canvas, modelUrl, { bonesUrl = null, preserve = false, onLost = () => {}, onRestored = () => {} } = {}) {
   const touch = matchMedia('(pointer: coarse)').matches;
   const dpr = Math.min(window.devicePixelRatio || 1, touch ? MAX_DPR_TOUCH : MAX_DPR_DESKTOP);
   // con densidad alta el antialiasing apenas se nota y cuesta el doble
@@ -174,7 +177,10 @@ export async function createScene(canvas, modelUrl, { preserve = false, onLost =
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.005, 20);
 
-  const gltf = await withTimeout(new GLTFLoader().loadAsync(modelUrl), LOAD_TIMEOUT_MS);
+  const loader = new GLTFLoader();
+  // el esqueleto es opcional: si no llega, la pisada se queda con la plantilla y el mapa
+  const bonesPromise = bonesUrl ? withTimeout(loader.loadAsync(bonesUrl), LOAD_TIMEOUT_MS).catch(() => null) : Promise.resolve(null);
+  const gltf = await withTimeout(loader.loadAsync(modelUrl), LOAD_TIMEOUT_MS);
   const foot = gltf.scene;
   const box = new THREE.Box3().setFromObject(foot);
   foot.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
@@ -199,6 +205,20 @@ export async function createScene(canvas, modelUrl, { preserve = false, onLost =
   // lado interior (dedo gordo): el punto de la planta más adelantado
   insole.top.material.uniforms.uMedial.value = Math.sign(hull.reduce((a, p) => (p.y > a.y ? p : a)).x) || 1;
   const trail = buildTrail();
+  // esqueleto (NIH 3D, CC BY 4.0): lectura biomecánica para la escena de la pisada
+  const bonesGltf = await bonesPromise;
+  const bonesGroup = new THREE.Group();
+  const bonesMaterial = new THREE.MeshPhysicalMaterial({
+    color: '#efe6d8', roughness: 0.42, clearcoat: 0.4, emissive: new THREE.Color('#8f63ff'), emissiveIntensity: 0.18, transparent: true, opacity: 0,
+  });
+  if (bonesGltf) {
+    bonesGltf.scene.traverse((o) => { if (o.isMesh) { o.material.dispose(); o.material = bonesMaterial; } });
+    bonesGroup.add(bonesGltf.scene);
+  }
+  pivot.add(bonesGroup);
+  const skinMeshes = [];
+  foot.traverse((o) => { if (o.isMesh) skinMeshes.push(o); });
+
   const stage = new THREE.Group();
   stage.add(pivot, insole.group, trail);
   scene.add(stage);
@@ -218,7 +238,19 @@ export async function createScene(canvas, modelUrl, { preserve = false, onLost =
     camera.aspect = w / h;
     pivot.position.set(0, s.lift, s.walk);
     pivot.rotation.set(s.heelUp, s.yaw, 0, 'YXZ');
-    materials.forEach((m) => { m.opacity = s.skin; m.depthWrite = s.skin > 0.95; });
+    materials.forEach((m) => {
+      m.opacity = s.skin;
+      m.depthWrite = s.skin > 0.95;
+      // silueta morada: la piel se tiñe de lila y brilla un poco (tint 0 = piel real, 1 = silueta)
+      const t = s.tint || 0;
+      m.color.copy(m.userData.baseColor).lerp(LILAC, t);
+      m.emissive.copy(LILAC).multiplyScalar(0.55 * t);
+      m.sheen = (m.userData.baseSheen) * (1 - t);
+    });
+    skinMeshes.forEach((m) => { m.visible = s.skin > 0.01; });
+    bonesGroup.visible = s.bones > 0.01;
+    bonesMaterial.opacity = s.bones;
+    bonesMaterial.depthWrite = s.bones > 0.95;
     insole.group.visible = s.insole > 0.001;
     insole.base.material.opacity = s.insole;
     insole.top.material.uniforms.uOpacity.value = s.insole;

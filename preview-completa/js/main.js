@@ -2,9 +2,10 @@
 // · El contenido funciona sin JavaScript; esto solo añade el 3D, el menú y los detalles de movimiento.
 // · Three.js y el .glb se cargan después de pintar la página (import dinámico, en un momento libre).
 // · El bucle de dibujo solo corre mientras algo cambia y se para fuera de las escenas 3D.
-import { KEYS, STILLS, FIELDS, anchorKeys, stateAt, adaptToViewport } from './choreography.js';
+import { KEYS, STILLS, FOOTPRINT, FIELDS, anchorKeys, stateAt, adaptToViewport, setHeroCenter } from './choreography.js';
 
 const MODEL_URL = 'pie-realista.glb';
+const BONES_URL = 'huesos-pie.glb';
 const SMOOTHING = 7;
 const POINTER_YAW = 0.12;
 const POINTER_PITCH = 0.04;
@@ -23,6 +24,7 @@ const posters = [...document.querySelectorAll('.posters img')];
 const progressBar = document.querySelector('.progress__bar');
 const legendItems = [...document.querySelectorAll('.legend li')];
 const hero = document.getElementById('inicio');
+const brand = document.querySelector('.brand');
 const menuLinks = [...document.querySelectorAll('.menu__list a')];
 const sectionsForMenu = menuLinks.map((a) => document.querySelector(a.getAttribute('href')));
 
@@ -38,6 +40,13 @@ const pointer = { x: 0, y: 0, ex: 0, ey: 0 };
 
 // ---------- medidas ----------
 function measure() {
+  const gap = document.querySelector('.hero__stage');
+  if (gap && window.innerWidth < window.innerHeight) {
+    const r = gap.getBoundingClientRect();
+    const top = r.top + window.scrollY;
+    // con letra muy grande el hueco baja: el pie lo sigue (aunque quede por debajo del pliegue)
+    setHeroCenter(Math.min(0.92, Math.max(0.3, (top + r.height / 2) / window.innerHeight)));
+  }
   maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
   anchors = anchorKeys(window.innerHeight, maxScroll);
   sceneBoxes = scenes3d.map((el) => {
@@ -64,7 +73,13 @@ let lastScene = undefined, lastActive = -1;
 function updatePage(scroll) {
   progressBar.style.transform = `scaleX(${(scroll / maxScroll).toFixed(4)})`;
   root.classList.toggle('is-scrolled', scroll > 24);
-  root.classList.toggle('at-hero', scroll < hero.offsetHeight * 0.45);
+  const atHero = scroll < hero.offsetHeight * 0.45;
+  if (atHero !== root.classList.contains('at-hero')) {
+    root.classList.toggle('at-hero', atHero);
+    // mientras la marca de la cabecera es invisible, tampoco se puede enfocar ni la lee el lector
+    brand.toggleAttribute('inert', atHero);
+    if (atHero) brand.setAttribute('aria-hidden', 'true'); else brand.removeAttribute('aria-hidden');
+  }
   const scene = visibleScene(scroll);
   if (scene !== lastScene) {
     lastScene = scene;
@@ -170,7 +185,7 @@ async function start3D() {
   try {
     const { createScene, hasWebGL } = await import('./scene.js');
     if (!hasWebGL()) { useFallback(); return; }
-    stage = await createScene(canvas, MODEL_URL, { onLost: useFallback, onRestored: restore3D });
+    stage = await createScene(canvas, MODEL_URL, { bonesUrl: BONES_URL, onLost: useFallback, onRestored: restore3D });
   } catch {
     useFallback();   // sin WebGL, .glb caído o lento: se quedan los pósters
     return;
@@ -244,8 +259,6 @@ function setupMotion() {
   if (matchMedia('(min-width: 900px)').matches) gsap.utils.toArray('.chapter').forEach((el) => {
     gsap.fromTo(el, { xPercent: 6 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  gsap.to('.hero-word--back', { yPercent: -40, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero-word--front', { yPercent: -90, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 }
 
 function setupEvents() {
@@ -266,6 +279,8 @@ function setupEvents() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { dirty = true; kick(); } });
   reducedMQ.addEventListener('change', () => { reduced = reducedMQ.matches; dirty = true; kick(); });
   window.addEventListener('load', measure);
+  // si cambia el tamaño de letra (zoom de texto del sistema), la portada cambia de alto: volver a medir
+  if ('ResizeObserver' in window) new ResizeObserver(() => measure()).observe(hero);
   document.fonts?.ready.then(measure);
 }
 
@@ -273,9 +288,10 @@ function setupEvents() {
 async function posterMode(id) {
   root.classList.add('poster-mode');
   const { createScene } = await import('./scene.js');
-  stage = await createScene(canvas, MODEL_URL, { preserve: true });
+  stage = await createScene(canvas, MODEL_URL, { bonesUrl: BONES_URL, preserve: true });
   stage.resize();
-  stage.render({ ...KEYS[STILLS[id]].s, shiftX: 0, centerY: 0.5 });
+  const still = id === 'huella' ? FOOTPRINT : KEYS[STILLS[id]].s;
+  stage.render({ ...still, shiftX: 0, centerY: 0.5 });
   root.dataset.model = 'ready';
 }
 
