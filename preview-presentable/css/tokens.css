@@ -1,0 +1,16 @@
+/* Colores de la clínica. Medidos en las fotos reales (ver README, «Colores»). No hay manual corporativo:
+   el rótulo de la pared es la referencia. Cambiar aquí cambia toda la página. */
+:root {
+  --azul-logo: #86a0c9;      /* huella del rótulo, corregida con el blanco de su pared. Tono 216 */
+  --azul-pared: #41587f;     /* pared de la recepción y los gabinetes. Tono 218 */
+  --azul-pared-luz: #54709c; /* la misma pared donde da la luz */
+  --azul-noche: #17233a;     /* mismo tono, para la escena de la pisada */
+  --azul-accion: #2f5596;    /* mismo tono, oscurecido para texto y botones (AA sobre blanco) */
+  --yeso: #f4f6f9;           /* pared blanca */
+  --blanco: #ffffff;
+  --roble: #b98f67;          /* suelo y mostrador */
+  --roble-claro: #f0e6dc;
+  --cobre: #8a4520;          /* luz de las lámparas: solo avisos */
+  --tinta: #1b2638;          /* letras del rótulo, llevadas al mismo tono */
+  --tinta-suave: #4b5a70;
+}
