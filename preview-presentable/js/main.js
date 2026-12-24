@@ -1,5 +1,6 @@
 // La página se lee y se usa sin este archivo. Aquí solo van el movimiento, el menú y el formulario.
-import { createFoot } from './foot.js';
+import { createPressStage } from './pisada.js';
+import { createStep } from './paso.js';
 import { setupForm } from './form.js';
 
 const root = document.documentElement;
@@ -9,36 +10,16 @@ const reducedMQ = matchMedia('(prefers-reduced-motion: reduce)');
 const fineMQ = matchMedia('(hover: hover) and (pointer: fine)');
 const lowMQ = matchMedia('(max-height: 520px)');
 
-const BRAND_PX = 19;             // tamaño del nombre cuando ya es la marca de la cabecera
 const ROTATE_SETTLE_MS = 500;
 const FULL_PRESS = 0.86;         // tramo de la escena de la pisada en el que se completa el mapa
 
-const foot = createFoot({ reduced: () => reducedMQ.matches });
+const press3d = createPressStage({ reduced: () => reducedMQ.matches });
+const step = createStep({ reduced: () => reducedMQ.matches });
 
-// ---------- mancheta: el nombre encoge al mismo ritmo que sube la página, así nunca pisa el contenido ----------
-function setupMasthead() {
-  const top = $('#top'), name = $('.mast'), kicker = $('.mast__kicker'), bar = $('.top__bar');
-  let m = null;
-  function measure() {
-    const size = parseFloat(getComputedStyle(name).fontSize);
-    const k = Math.min(1, BRAND_PX / size), h = name.offsetHeight, from = name.offsetTop;
-    const to = from - bar.offsetHeight + (bar.offsetHeight - h * k) / 2;
-    m = { k, from, to, range: Math.max(1, from + h - (to + h * k)) };
-    draw();
-  }
-  function draw() {
-    if (!m) return;
-    const fixed = !lowMQ.matches;
-    const p = fixed ? Math.min(1, Math.max(0, scrollY / m.range)) : 0;
-    name.style.transform = p ? `translateY(${((m.to - m.from) * p).toFixed(2)}px) scale(${(1 + (m.k - 1) * p).toFixed(4)})` : '';
-    kicker.style.opacity = Math.max(0, 1 - p * 2.6).toFixed(3);
-    top.classList.toggle('is-solid', p >= 1);
-  }
-  addEventListener('scroll', draw, { passive: true });
-  new ResizeObserver(measure).observe(name);
-  addEventListener('resize', measure);
-  document.fonts?.ready.then(measure);
-  measure();
+// ---------- cabecera: cuando el nombre grande sale de la pantalla, aparece junto a la marca ----------
+function setupBrand() {
+  const top = $('#top');
+  new IntersectionObserver(([e]) => top.classList.toggle('has-name', !e.isIntersecting), { rootMargin: '-64px 0px 0px' }).observe($('.mast'));
 }
 
 // ---------- menú ----------
@@ -78,16 +59,18 @@ function setupPress() {
   const btns = $$('.zones button'), copies = $$('.zones__copy p');
   let shown = -1;
   const show = (i) => { if (i === shown) return; shown = i; btns.forEach((b, n) => { b.classList.toggle('is-on', n === i); b.setAttribute('aria-pressed', String(n === i)); }); copies.forEach((c, n) => c.classList.toggle('is-on', n === i)); };
-  const weights = (i) => Object.fromEntries([0, 1, 2, 3].map((n) => [`z${n}`, i < 0 ? 1 : n === i ? 1.25 : 0.14]));
-  btns.forEach((b, i) => b.addEventListener('click', () => { show(i); foot.set({ pressure: 1, scan: 0, lift: 0, ...weights(i) }); }));
+  const weights = (i) => Object.fromEntries([0, 1, 2, 3].map((n) => [`z${n}`, i < 0 ? 1 : n === i ? 1.15 : 0.12]));
+  const lit = (i) => Object.fromEntries([0, 1, 2, 3].map((n) => [`a${n}`, n === i ? 1 : 0]));   // huesos encendidos
+  btns.forEach((b, i) => b.addEventListener('click', () => { show(i); press3d.set({ pressure: 1, scan: 0, lift: 0, ...weights(i), ...lit(i) }); }));
   show(0);
   return {
     progress(p) {
       const q = Math.min(1, p / FULL_PRESS);
-      show(Math.min(3, Math.floor(q * 4)));
-      foot.set({ pressure: q, scan: q < 1 ? 0.02 + q * 1.1 : 0, lift: 0.045 * (1 - Math.min(1, q * 5)), ...weights(-1) });
+      const i = Math.min(3, Math.floor(q * 4));
+      show(i);
+      press3d.set({ pressure: q, scan: q < 1 ? 0.02 + q * 1.1 : 0, lift: 0.045 * (1 - Math.min(1, q * 5)), ...weights(-1), ...lit(i) });
     },
-    still() { show(0); foot.set({ pressure: 1, scan: 0, lift: 0, ...weights(0) }); },
+    still() { show(0); press3d.set({ pressure: 1, scan: 0, lift: 0, ...weights(0), ...lit(0) }); },
   };
 }
 
@@ -132,12 +115,9 @@ function setupMotion(press) {
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference) and (min-height: 521px)', () => {
     root.classList.add('motion');
-    const wide = matchMedia('(min-width: 900px)').matches;
-    const slot = $('.slot--paso');
 
-    // el pie empieza un paso: sube el talón y avanza un poco
-    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom 35%', onUpdate: (s) => foot.set({ heel: Math.min(1, s.progress * 1.25) }) });
-    gsap.fromTo(slot, { xPercent: 0 }, { xPercent: wide ? -5 : -9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 35%', scrub: true } });
+    // el pie empieza un paso: el talón se levanta con el scroll
+    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom 38%', onUpdate: (s) => step.set(s.progress), onRefresh: (s) => step.set(s.progress) });
 
     ScrollTrigger.create({ trigger: '.press', start: 'top top', end: 'bottom bottom', onUpdate: (s) => press.progress(s.progress), onRefresh: (s) => press.progress(s.progress) });
 
@@ -148,21 +128,21 @@ function setupMotion(press) {
     // la foto de la recepción se abre desde una huella
     const mask = $('.mask'), photo = $('.mask picture'), path = $('#huella path');
     const at = { s: 1 };
-    const cut = (s, p) => {
-      const cx = 0.5, cy = 0.366 + (0.5 - 0.366) * p;
-      path.setAttribute('transform', `translate(${cx} ${cy.toFixed(4)}) scale(${(s * 0.51 / 200).toFixed(6)} ${(s * 0.92 / 480).toFixed(6)}) translate(-100 -185)`);
+    const cut = (s, p) => {   // la huella está en milímetros; crece desde el antepié, que acaba en el centro
+      const cy = 0.29 + (0.5 - 0.29) * p;
+      path.setAttribute('transform', `translate(0.5 ${cy.toFixed(4)}) scale(${(s * 0.0049).toFixed(6)} ${(s * 0.00368).toFixed(6)}) translate(2 57)`);
     };
     cut(1, 0);
-    gsap.to(at, { s: 7.5, ease: 'power2.in', scrollTrigger: { trigger: mask, start: 'top 62%', end: 'center 46%', scrub: true,
+    gsap.to(at, { s: 14, ease: 'power2.in', scrollTrigger: { trigger: mask, start: 'top 62%', end: 'center 46%', scrub: true,
       onUpdate: (t) => { cut(at.s, t.progress); photo.style.clipPath = t.progress < 1 ? 'url(#huella)' : 'none'; },
       onRefresh: (t) => { cut(at.s, t.progress); photo.style.clipPath = t.progress < 1 ? 'url(#huella)' : 'none'; } } });
-    return () => { root.classList.remove('motion'); line.remove(); photo.style.clipPath = ''; foot.set({ heel: 0 }); press.still(); };
+    return () => { root.classList.remove('motion'); line.remove(); photo.style.clipPath = ''; step.set(0); press.still(); };
   });
   mm.add('(prefers-reduced-motion: reduce), (max-height: 520px)', () => { press.still(); });
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 
-setupMasthead();
+setupBrand();
 setupMenu();
 setupServices();
 setupQuick();

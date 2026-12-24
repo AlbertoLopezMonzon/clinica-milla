@@ -35,9 +35,10 @@ export function setupForm() {
   const out = document.getElementById('form-salida');
   const button = form.querySelector('.form__send');
   form.querySelector('.form__body').disabled = false;
-  if (FORM.endpoint) button.textContent = 'Enviar solicitud';
+  // sin conexión con la clínica no se exige ningún dato: solo se prepara un resumen
+  const inputs = FORM.endpoint ? Object.keys(RULES).map((n) => form.elements[n]) : [];
+  if (FORM.endpoint) { button.textContent = 'Enviar solicitud'; inputs.forEach((i) => { i.required = true; }); }
 
-  const inputs = Object.keys(RULES).map((n) => form.elements[n]);
   inputs.forEach((i) => i.addEventListener('input', () => { if (i.hasAttribute('aria-invalid')) showError(i, RULES[i.name](i.value)); }));
 
   form.addEventListener('submit', async (e) => {
@@ -47,9 +48,9 @@ export function setupForm() {
     const bad = inputs.find((i) => i.hasAttribute('aria-invalid'));
     if (bad) { bad.focus(); return; }
     const d = new FormData(form);
-    const data = [['Nombre', d.get('nombre').trim()], ['Teléfono', d.get('telefono').trim()], ['Motivo', d.get('motivo')], ['Horario', d.get('franja')]];
+    const data = [['Nombre', d.get('nombre').trim()], ['Teléfono', d.get('telefono').trim()], ['Motivo', d.get('motivo')], ['Horario', d.get('franja')]].filter(([, v]) => v);
     if (!FORM.endpoint) {
-      render(out, 'No se ha enviado nada', 'El formulario aún no está conectado con la clínica. Llama y di estos datos:', data);
+      render(out, 'Tu resumen para la llamada', 'No se ha enviado a la clínica. Llama y di esto:', data);
       return;
     }
     button.disabled = true;

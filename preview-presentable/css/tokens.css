@@ -2,6 +2,7 @@
    el rótulo de la pared es la referencia. Cambiar aquí cambia toda la página. */
 :root {
   --azul-logo: #86a0c9;      /* huella del rótulo, corregida con el blanco de su pared. Tono 216 */
+  --azul-marca: #6f8bb8;     /* la misma huella con más cuerpo, para verse sobre blanco */
   --azul-pared: #41587f;     /* pared de la recepción y los gabinetes. Tono 218 */
   --azul-pared-luz: #54709c; /* la misma pared donde da la luz */
   --azul-noche: #17233a;     /* mismo tono, para la escena de la pisada */
