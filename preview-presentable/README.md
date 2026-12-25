@@ -26,31 +26,45 @@ No hay manual corporativo ni logo vectorial. Los colores están **medidos en las
 ## Animaciones
 | ID | Qué | Disparo | Sin movimiento / sin JS |
 |---|---|---|---|
-| A1 | entrada del nombre (450 ms, siempre visible) | carga | quieto |
+| A1 | entrada del nombre (200 ms, siempre visible) | carga | quieto |
 | A2 | el talón se levanta (32 fotogramas) | scroll | foto fija |
-| A3 | póster → 3D de la pisada | al acercarse | póster |
+| A3 | dibujo fijo → 3D de la pisada | al acercarse, en una pausa del scroll | dibujo fijo |
 | A4 | zona activa: huesos encendidos y presión | scroll, toque | sin suavizado / textos seguidos |
 | A5 | rastro de calor bajo el dedo o el ratón | arrastre, toque | se conserva, lo mueve la persona |
 | A6 | menú | toque | sin transición / oculto |
 | A7 | servicio abierto y zonas de la huella | toque, ratón | sin transición / todo abierto |
 | A8 | línea de la primera visita | scroll | línea fija |
 | A9 | la foto se abre desde la huella | scroll | foto entera |
-| A10 | barra Llamar / Pedir cita | posición | sin transición / siempre visible |
+| A10 | barra Llamar / Pedir cita | posición; se aparta en portada, avisos, cita y pie | sin transición / al final de la página |
 | A11 | resumen del formulario | botón | igual / formulario desactivado |
 
 ## Portada
 Imagen y fotogramas renderizados con Blender 4.2 (Cycles). `img/paso-*.webp` es la foto fija; `img/paso/*.webp`, solo el trozo que cambia; `js/paso-datos.js` dice dónde va. Es una ilustración 3D, no una foto de un paciente.
 
 ## Formulario
-Un solo punto de configuración: `js/config.js` → `endpoint`. Vacío = no envía nada, no exige ningún dato y solo prepara un resumen para la llamada. Con dirección, nombre y teléfono pasan a ser obligatorios. Antes de activarlo: servicio elegido por la clínica, contrato de encargado del tratamiento, textos legales completos y retirar `#form-aviso`.
+Un solo punto de configuración: `js/config.js` → `endpoint`. Vacío = no envía nada, no exige ni preselecciona ningún dato y solo prepara un resumen para la llamada (lo que falta sale como «Sin indicar»). Con dirección, nombre y teléfono pasan a ser obligatorios. `js/form.js` se carga aparte: si falla otro archivo, el formulario sigue; si falla él, queda bloqueado y dice que llames. Un enlace `<a href="#form-cita" data-servicio="Nombre">` deja ese servicio elegido en el formulario. Antes de activarlo: servicio elegido por la clínica, contrato de encargado del tratamiento, textos legales completos y retirar `#form-aviso` del HTML (si se olvida, `form.js` lo quita).
 
 ## Compilar el 3D
 `src/scene.js` → `js/scene.js` con esbuild (`--bundle --minify --format=esm`), three 0.170.
+
+Sin WebGL, con ahorro de datos o con 2 GB de memoria no se baja el motor: la escena no se fija y cada zona enseña su dibujo (`img/pisada-0…3.webp`, sacados del mismo motor sobre `--azul-noche`).
 
 ## Licencias
 - Esqueleto y contorno: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Adaptado: pie derecho aislado, girado y comprimido.
 - Pie de la portada: MakeHuman (malla y piel), CC0. Tarima y tela: Poly Haven, CC0. three.js: MIT (`js/LICENSE-three.txt`). GSAP: licencia estándar gratuita.
 - Bricolage Grotesque e Inter: OFL 1.1 (`fonts/OFL-*.txt`). Fotos: de la clínica, con el blanco corregido.
 
-## Pendiente de la clínica
-Ver el informe de entrega: titular y NIF, correo, nº de colegiado, horario, lista de servicios, textos de primera visita y avisos, servicio del formulario, logo vectorial original, foto profesional, dominio.
+## Textos sin confirmar
+- «¿Qué llevo a la consulta?» se ha retirado: la respuesta (calzado, plantillas, informes) no la ha confirmado la clínica. Si la confirma, va en `.faq`, dentro de `#visita`.
+- Los cuatro pasos de «Tu primera visita» y la lista de «No esperes si notas esto» son generales y prudentes. La clínica tiene que revisarlos.
+- Los nombres «Gabinete de quiropodia» y «Gabinete de podología» se han quitado de los pies de foto hasta que la clínica diga cómo los llama.
+
+## Bloquea la publicación real
+Mientras falte algo de esta lista, la página sigue como vista previa `noindex`:
+- Servicios que ofrece la clínica y sus descripciones.
+- Textos legales: aviso legal, privacidad y cookies.
+- Titular, NIF, correo, número de colegiado y horario.
+- Servicio de envío del formulario. Hoy no envía nada.
+- Logotipo original en vectorial.
+
+También pendientes, sin bloquear: textos de primera visita y avisos, foto profesional y dominio.

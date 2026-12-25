@@ -1,13 +1,12 @@
 // Motor 3D de la escena de la pisada: esqueleto del pie sobre un mapa de presión.
 // No sabe nada del scroll: recibe un estado y lo dibuja. Se compila a js/scene.js (ver README).
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Vector3, Vector4,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Vector3, Vector4, LightProbe,
   PlaneGeometry, MeshStandardMaterial, ShaderMaterial, CanvasTexture, DirectionalLight, HemisphereLight,
-  PMREMGenerator, ACESFilmicToneMapping,
+  ACESFilmicToneMapping,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { OUTLINE } from './contorno.js';
 
 const MAX_DPR_TOUCH = 1.5;
@@ -17,6 +16,13 @@ const TRAIL_W = 96, TRAIL_H = 160;
 const PAD_MM = { w: 170, h: 300 };   // plataforma, en milímetros
 const MASK_PX_PER_MM = 4;
 
+// luz de estudio (RoomEnvironment de three) ya resumida en 9 coeficientes por canal gris:
+// calcularla en el teléfono compilaba cuatro sombreados más y paraba la página
+const ROOM_SH = [3.4311, 1.3474, 1.1596, 0.1746, 0.1927, 1.1869, 0.4053, -0.1714, -1.0187];
+const ROOM_INTENSITY = 0.52;    // algo más que en el original (0.45): compensa el brillo que ya no se calcula
+
+/** Deja que la página pinte y atienda el dedo entre dos pasos pesados. */
+const breathe = () => new Promise((ok) => setTimeout(ok));
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 
 // Los centros de presión están en milímetros y salen de la posición de los huesos.
@@ -113,21 +119,21 @@ function boneMaterial(active) {
 export async function createStage(canvas, { bonesUrl, preserve = false, onLost = () => {}, onRestored = () => {} }) {
   const touch = matchMedia('(pointer: coarse)').matches;
   const dpr = Math.min(window.devicePixelRatio || 1, touch ? MAX_DPR_TOUCH : MAX_DPR_DESKTOP);
+  await breathe();
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: preserve });
+  renderer.debug.checkShaderErrors = false;   // comprobarlos obliga a esperar a la gráfica
   renderer.setPixelRatio(dpr);
   renderer.toneMapping = ACESFilmicToneMapping;
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onLost(); });
   canvas.addEventListener('webglcontextrestored', onRestored);
 
   const scene = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  await new Promise((ok) => setTimeout(ok));
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.45;
-  pmrem.dispose();
+  await breathe();
+  const room = new LightProbe(undefined, ROOM_INTENSITY);
+  room.sh.coefficients.forEach((c, i) => c.setScalar(ROOM_SH[i]));
   const lamp = new DirectionalLight('#fff1e2', 2.2); lamp.position.set(-0.7, 1.1, -0.5);
   const wall = new DirectionalLight('#9db9e6', 1.1); wall.position.set(0.8, 0.5, 0.7);
-  scene.add(lamp, wall, new HemisphereLight('#eef3fb', '#3a4c6b', 0.6));
+  scene.add(room, lamp, wall, new HemisphereLight('#eef3fb', '#3a4c6b', 0.6));
 
   const gltf = await withTimeout(new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(bonesUrl), LOAD_TIMEOUT_MS);
   const active = { value: new Vector4(1, 0, 0, 0) };
@@ -135,6 +141,7 @@ export async function createStage(canvas, { bonesUrl, preserve = false, onLost =
   gltf.scene.traverse((o) => { if (o.isMesh) o.material = boneMat; });
   const bones = new Group(); bones.add(gltf.scene);
 
+  await breathe();
   const trail = createTrail();
   const plate = new Mesh(new PlaneGeometry(PAD_MM.w / 1000, PAD_MM.h / 1000).rotateX(-Math.PI / 2), new ShaderMaterial({
     uniforms: { uPressure: { value: 0 }, uScan: { value: 0 }, uZones: { value: new Vector4(1, 1, 1, 1) }, uTrail: { value: trail.tex }, uMask: { value: outlineTexture(renderer) } },
@@ -165,6 +172,11 @@ export async function createStage(canvas, { bonesUrl, preserve = false, onLost =
     const k = -cam.position.y / p.y;
     trail.stamp(0.5 + (cam.position.x + p.x * k) * 1000 / PAD_MM.w, 0.5 - (cam.position.z + p.z * k) * 1000 / PAD_MM.h);
   }
+  await breathe();
   await renderer.compileAsync(scene, cam);
+  // el primer dibujo sube texturas y mallas a la gráfica: se reparte para no parar el scroll
+  for (const tex of [plate.material.uniforms.uMask.value, trail.tex]) { await breathe(); renderer.initTexture(tex); }
+  for (const only of [plate, bones]) { await breathe(); plate.visible = only === plate; bones.visible = only === bones; renderer.render(scene, cam); }
+  plate.visible = true;
   return { render, resize, touchAt, cool: trail.cool, info: renderer.info };
 }
